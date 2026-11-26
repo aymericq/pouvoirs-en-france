@@ -1,0 +1,643 @@
+# Entités de l'atlas.
+# Champs : id, label, group (voir meta.yaml), resume (une ligne), description,
+#          nomination (optionnel), pouvoirs / limites (listes, optionnelles), sources (optionnel).
+# Une source dont le label commence par « Constitution » pointe automatiquement vers Légifrance.
+
+# ─── Citoyens & élections ────────────────────────────────────────────────
+
+- id: electeurs
+  label: Électeurs
+  group: citoyens
+  resume: Le corps électoral, source de la légitimité démocratique.
+  description: >-
+    Environ 49 millions d'inscrits. Ils élisent directement le président, les députés,
+    les élus locaux et les députés européens. Ils ne votent pas directement les lois,
+    sauf en cas de référendum. Ils financent aussi l'action publique par l'impôt et les cotisations.
+  pouvoirs:
+    - Élire le président, les députés, les conseils municipaux, départementaux et régionaux, les eurodéputés
+    - Trancher par référendum lorsqu'il est organisé
+  limites:
+    - "Pas d'élection directe des sénateurs : ce sont les élus locaux qui les élisent"
+    - "Le référendum d'initiative partagée (art. 11) exige 1/5 des parlementaires et 1/10 des électeurs, soit environ 4,9 millions de signatures : il n'a jamais abouti"
+  sources:
+    - { label: "Constitution, art. 3 et 11" }
+
+- id: partis
+  label: Partis politiques
+  group: citoyens
+  resume: Sélectionnent les candidats et structurent les majorités.
+  description: >-
+    Les partis « concourent à l'expression du suffrage » (art. 4). Ils donnent les investitures
+    aux élections, forment les groupes parlementaires et imposent une discipline de vote.
+    Une part importante de leur budget vient de l'aide publique, calculée selon leurs résultats électoraux.
+  pouvoirs:
+    - Investir les candidats
+    - Négocier les coalitions et les accords de gouvernement
+  limites:
+    - "Plafonds de dons (7 500 € par personne et par an), interdiction des dons d'entreprises depuis 1995"
+    - Comptes contrôlés par la CNCCFP
+  sources:
+    - { label: "Constitution, art. 4" }
+    - { label: "Loi n° 88-227 du 11 mars 1988 relative à la transparence financière de la vie politique" }
+
+# ─── Exécutif ────────────────────────────────────────────────────────────
+
+- id: president
+  label: Président de la République
+  group: executif
+  resume: Chef de l'État, élu au suffrage universel direct pour 5 ans.
+  description: >-
+    Clé de voûte des institutions de la Ve République. Il nomme le Premier ministre, préside le
+    Conseil des ministres, est chef des armées et négocie les traités. Ses pouvoirs les plus forts
+    (dissolution, référendum, nominations) sont indirects. Sa capacité à faire voter des lois dépend
+    entièrement d'une majorité à l'Assemblée.
+  nomination: >-
+    Élu au suffrage universel direct, à deux tours. Il faut 500 parrainages d'élus pour être candidat.
+    Mandat de 5 ans, renouvelable une fois consécutivement.
+  pouvoirs:
+    - "Nomme le Premier ministre (art. 8)"
+    - "Peut dissoudre l'Assemblée nationale (art. 12)"
+    - "Peut soumettre certains projets de loi au référendum (art. 11)"
+    - "Promulgue les lois et peut demander une nouvelle délibération (art. 10)"
+    - "Nomme aux emplois civils et militaires de l'État : préfets, ambassadeurs, recteurs… (art. 13)"
+    - "Pouvoirs exceptionnels en cas de crise grave (art. 16), utilisés une seule fois, en 1961"
+    - "Chef des armées, négocie et ratifie les traités (art. 15 et 52)"
+  limites:
+    - "N'a pas l'initiative des lois : seuls le Premier ministre et les parlementaires l'ont (art. 39)"
+    - Ne peut pas révoquer juridiquement le Premier ministre
+    - "Une dissolution au plus par an (art. 12)"
+    - "Ses lois peuvent être censurées par le Conseil constitutionnel"
+    - "Irresponsable politiquement devant le Parlement, sauf destitution (art. 68)"
+  sources:
+    - { label: "Constitution, art. 5 à 19" }
+
+- id: premier-ministre
+  label: Premier ministre
+  group: executif
+  resume: Dirige l'action du gouvernement, responsable devant l'Assemblée.
+  description: >-
+    Il dirige le gouvernement, dispose du pouvoir réglementaire (les décrets) et a l'initiative des lois.
+    Il est le pivot entre le président, qui l'a nommé, et l'Assemblée, qui peut le renverser.
+    En cohabitation, c'est lui qui gouverne réellement.
+  nomination: >-
+    Nommé librement par le président (art. 8). En pratique, il doit pouvoir survivre à une motion de censure,
+    ce qui contraint fortement le choix quand le président n'a pas de majorité.
+  pouvoirs:
+    - "Dirige l'action du gouvernement (art. 21)"
+    - Pouvoir réglementaire (décrets d'application des lois)
+    - "Initiative des lois (art. 39)"
+    - "Peut engager la responsabilité du gouvernement (art. 49.3)"
+  limites:
+    - "Peut être renversé par une motion de censure (art. 49)"
+    - "Ses décrets peuvent être annulés par le Conseil d'État"
+  sources:
+    - { label: "Constitution, art. 20 à 23, 39, 49" }
+
+- id: gouvernement
+  label: Gouvernement
+  group: executif
+  resume: Le Premier ministre et les ministres. Détermine et conduit la politique de la Nation.
+  description: >-
+    Le gouvernement « détermine et conduit la politique de la Nation » et « dispose de l'administration
+    et de la force armée » (art. 20). Il rédige l'essentiel des lois votées, prépare les budgets et maîtrise
+    une large part de l'agenda parlementaire. C'est l'acteur central de la fabrique des normes.
+  nomination: "Ministres nommés par le président sur proposition du Premier ministre (art. 8)."
+  pouvoirs:
+    - Rédige et dépose les projets de loi et les budgets
+    - "Fixe l'ordre du jour de l'Assemblée deux semaines sur quatre (art. 48)"
+    - "Peut légiférer par ordonnances si le Parlement l'y habilite (art. 38)"
+    - "Seul à pouvoir proposer des dépenses nouvelles : l'article 40 interdit aux parlementaires de créer des charges"
+    - Peut dissoudre une association ou un groupement par décret, dans des cas prévus par la loi
+  limites:
+    - Responsable devant l'Assemblée nationale
+    - "Soumis au contrôle du Conseil d'État, de la Cour des comptes et du Conseil constitutionnel"
+  sources:
+    - { label: "Constitution, art. 20, 38, 40, 48" }
+
+# ─── Administration d'État ───────────────────────────────────────────────
+
+- id: bercy
+  label: Ministère de l'Économie et des Finances
+  group: administration
+  resume: « Bercy », qui tient les cordons de la bourse.
+  description: >-
+    Ce ministère regroupe les directions qui préparent le budget (Direction du budget), collectent l'impôt (DGFiP),
+    gèrent la dette (Agence France Trésor) et conçoivent la politique fiscale (DLF). Son poids dans les arbitrages
+    interministériels est considérable : presque toute réforme a un coût, et Bercy le chiffre.
+  pouvoirs:
+    - Prépare le projet de loi de finances
+    - "Peut geler ou annuler des crédits en cours d'année, par décret, dans les limites fixées par la LOLF"
+  sources:
+    - { label: "Loi organique relative aux lois de finances (LOLF) du 1er août 2001" }
+
+- id: direction-budget
+  label: Direction du budget
+  group: administration
+  resume: Négocie les crédits de chaque ministère et veille à l'exécution du budget.
+  description: >-
+    Chaque printemps, chaque ministère négocie ses crédits avec la Direction du budget au cours des « conférences
+    budgétaires ». Les désaccords remontent à Matignon, qui arbitre. En cours d'année, elle surveille l'exécution
+    et propose les gels ou annulations de crédits. Son influence sur le contenu réel des politiques publiques est souvent sous-estimée.
+  nomination: "Directeur nommé en Conseil des ministres."
+
+- id: dgfip
+  label: DGFiP
+  group: administration
+  resume: Direction générale des finances publiques. Collecte l'impôt et tient les comptes publics.
+  description: >-
+    Environ 95 000 agents. Elle calcule et recouvre l'impôt sur le revenu, la TVA, l'impôt sur les sociétés et les
+    impôts locaux, effectue le contrôle fiscal et tient la comptabilité de l'État et des collectivités.
+  nomination: "Directeur général nommé en Conseil des ministres."
+
+- id: ministere-interieur
+  label: Ministère de l'Intérieur
+  group: administration
+  resume: Sécurité, ordre public, élections, étrangers, et autorité sur les préfets.
+  description: >-
+    Le ministère de l'Intérieur gère la police et la gendarmerie, l'organisation des élections, les cultes, le droit des étrangers
+    et les relations avec les collectivités. C'est lui qui gère le corps préfectoral et transmet aux préfets les priorités du
+    gouvernement par circulaires et instructions.
+
+- id: ministere-travail
+  label: Ministère du Travail
+  group: administration
+  resume: Droit du travail, emploi, formation professionnelle et dialogue social.
+  description: >-
+    Il prépare les réformes du Code du travail et de l'assurance chômage, exerce la tutelle de France Travail
+    et organise la concertation avec les partenaires sociaux.
+
+- id: france-travail
+  label: France Travail
+  group: administration
+  resume: Opérateur public de l'emploi (ex-Pôle emploi depuis 2024).
+  description: >-
+    France Travail indemnise les demandeurs d'emploi pour le compte de l'Unédic et les accompagne. Il est financé
+    à la fois par l'État et par une part des recettes de l'assurance chômage.
+  nomination: "Directeur général nommé par décret."
+
+- id: prefet
+  label: Préfet
+  group: administration
+  resume: Représentant de l'État et de chaque ministre dans le département et la région.
+  description: >-
+    Haut fonctionnaire à la tête de l'administration de l'État dans le territoire. Il est garant de l'ordre public,
+    contrôle la légalité des actes des collectivités, attribue des subventions et délivre de nombreuses autorisations
+    (environnement, installations industrielles, titres de séjour). Il dispose de réelles marges d'appréciation
+    et dépend directement de la confiance du gouvernement.
+  nomination: >-
+    Nommé par décret du président en Conseil des ministres. Son emploi est « à la décision du gouvernement » :
+    il peut être muté ou relevé à tout moment, sans motif.
+  pouvoirs:
+    - "Police administrative : ordre public, peut interdire une manifestation"
+    - "Contrôle de légalité des actes des collectivités, avec saisine du tribunal administratif (déféré)"
+    - "Attribue des subventions d'investissement aux communes (DETR, DSIL, fonds vert) et des aides aux associations"
+    - "Délivre des autorisations : installations classées, autorisations environnementales, titres de séjour"
+    - "Pouvoir de dérogation à certaines normes réglementaires, pour motif d'intérêt général (décret de 2020)"
+  limites:
+    - "Ses décisions peuvent être annulées par le juge administratif ; le référé-liberté statue en 48 h"
+    - Doit respecter l'égalité de traitement et motiver de nombreuses décisions
+    - "Applique les instructions du gouvernement : sa marge est réelle mais encadrée"
+  sources:
+    - { label: "Constitution, art. 72" }
+    - { label: "Décret n° 64-805 du 29 juillet 1964 (statut des préfets)" }
+    - { label: "Décret n° 2020-412 du 8 avril 2020 relatif au droit de dérogation reconnu au préfet" }
+
+- id: ars
+  label: Agences régionales de santé (ARS)
+  group: administration
+  resume: Pilotent l'offre de soins dans chaque région.
+  description: >-
+    Les ARS autorisent les hôpitaux, cliniques et services (urgences, maternités…), répartissent une partie des
+    financements et organisent la politique de santé régionale. Les décisions de fermeture ou de regroupement de
+    services passent par elles, ce qui en fait une cible fréquente des élus locaux et des syndicats hospitaliers.
+  nomination: "Directeurs généraux nommés en Conseil des ministres."
+
+- id: agents-publics
+  label: Agents publics
+  group: administration
+  resume: Environ 5,7 millions d'agents dans les fonctions publiques d'État, territoriale et hospitalière.
+  description: >-
+    Leur rémunération repose en grande partie sur la valeur du point d'indice, fixée unilatéralement par le
+    gouvernement par décret. Leurs effectifs et leur masse salariale sont donc des lignes budgétaires directement
+    négociées, et contestées, à chaque loi de finances.
+
+# ─── Parlement ───────────────────────────────────────────────────────────
+
+- id: assemblee-nationale
+  label: Assemblée nationale
+  group: parlement
+  resume: 577 députés élus au suffrage direct. Vote la loi et peut renverser le gouvernement.
+  description: >-
+    Elle vote la loi et le budget, contrôle le gouvernement et peut le renverser. En cas de désaccord avec le Sénat,
+    c'est elle qui a le dernier mot sur les lois ordinaires, si le gouvernement le décide. La majorité absolue est
+    de 289 sièges. Depuis 2022, aucun camp ne la détient, ce qui rend chaque vote incertain.
+  nomination: "Députés élus pour 5 ans au scrutin majoritaire à deux tours, sauf dissolution."
+  pouvoirs:
+    - "Vote la loi et le budget (art. 24, 34, 47)"
+    - "Peut renverser le gouvernement par une motion de censure (art. 49)"
+    - "Contrôle l'action du gouvernement : questions, commissions d'enquête"
+    - "60 députés peuvent saisir le Conseil constitutionnel (art. 61)"
+  limites:
+    - "Ne peut pas augmenter les dépenses ni réduire les recettes par amendement (art. 40)"
+    - "Ordre du jour partagé avec le gouvernement (art. 48)"
+    - "Peut être dissoute par le président (art. 12)"
+    - "Le domaine de la loi est limité (art. 34) : le reste relève du décret"
+  sources:
+    - { label: "Constitution, art. 24 à 51" }
+
+- id: senat
+  label: Sénat
+  group: parlement
+  resume: 348 sénateurs élus par les élus locaux. Représente les collectivités territoriales.
+  description: >-
+    Le Sénat examine toutes les lois, mais ne peut pas renverser le gouvernement. Il peut ralentir les lois
+    ordinaires et dispose d'un véritable veto sur les révisions constitutionnelles et certaines lois organiques.
+    Élu au suffrage indirect, il est très lié aux maires et aux territoires, et sa majorité diffère souvent de celle de l'Assemblée.
+  nomination: >-
+    Élus pour 6 ans par environ 162 000 grands électeurs, dont plus de 95 % sont des délégués des conseils municipaux.
+    Renouvelé par moitié tous les 3 ans. Ne peut pas être dissous.
+  pouvoirs:
+    - "Examine et amende toutes les lois (navette)"
+    - "Veto sur les révisions de la Constitution (art. 89) et les lois organiques qui le concernent (art. 46)"
+    - "60 sénateurs peuvent saisir le Conseil constitutionnel"
+  limites:
+    - "Ne peut pas renverser le gouvernement"
+    - "Sur les lois ordinaires, l'Assemblée peut avoir le dernier mot (art. 45)"
+  sources:
+    - { label: "Constitution, art. 24, 45, 46, 89" }
+
+# ─── Juges & contrôle ────────────────────────────────────────────────────
+
+- id: conseil-constitutionnel
+  label: Conseil constitutionnel
+  group: controle
+  resume: Vérifie que les lois respectent la Constitution et peut les censurer.
+  description: >-
+    Il contrôle les lois avant leur promulgation, s'il est saisi, et après, via la question prioritaire de
+    constitutionnalité (QPC) depuis 2010. Ses décisions s'imposent à tous et sont sans appel. Il juge aussi
+    les élections nationales.
+  nomination: >-
+    9 membres nommés pour 9 ans : 3 par le président de la République, 3 par le président de l'Assemblée,
+    3 par le président du Sénat. Les anciens présidents de la République en sont membres de droit.
+  pouvoirs:
+    - "Censure tout ou partie d'une loi contraire à la Constitution (art. 61)"
+    - "Abroge des lois en vigueur sur QPC (art. 61-1)"
+    - "Censure les « cavaliers législatifs », c'est-à-dire les articles sans lien avec le texte"
+  limites:
+    - Ne peut pas se saisir lui-même
+    - "Ne contrôle pas les lois adoptées par référendum"
+  sources:
+    - { label: "Constitution, art. 56 à 63" }
+
+- id: conseil-etat
+  label: Conseil d'État
+  group: controle
+  resume: Conseiller juridique du gouvernement et juge suprême de l'administration.
+  description: >-
+    Il a une double casquette. Il donne un avis obligatoire sur tous les projets de loi et les principaux décrets.
+    Il est aussi la juridiction administrative suprême, qui peut annuler les décrets, les décisions des ministres
+    et, en dernier ressort, celles des préfets.
+  nomination: "Membres recrutés principalement à la sortie de l'INSP (ex-ENA), ou nommés au tour extérieur par le gouvernement."
+  pouvoirs:
+    - "Avis obligatoire sur les projets de loi (art. 39). Ces avis sont publiés depuis 2015"
+    - Annule les actes réglementaires illégaux
+    - "Transmet les QPC au Conseil constitutionnel"
+  sources:
+    - { label: "Constitution, art. 37, 38, 39" }
+
+- id: tribunaux-administratifs
+  label: Tribunaux administratifs
+  group: controle
+  resume: Jugent les litiges avec l'administration, dont les décisions des préfets et des collectivités.
+  description: >-
+    Tout citoyen, association ou entreprise peut y contester une décision administrative. En urgence, le
+    référé-liberté permet d'obtenir une décision en 48 heures, par exemple contre un arrêté interdisant une
+    manifestation. Le préfet les saisit aussi quand il conteste un acte d'une collectivité.
+  pouvoirs:
+    - Annuler une décision administrative illégale
+    - "Suspendre une décision en urgence (référés)"
+  sources:
+    - { label: "Code de justice administrative, art. L521-1 et L521-2" }
+
+- id: autorite-judiciaire
+  label: Autorité judiciaire
+  group: controle
+  resume: Juges civils et pénaux, et parquet. Gardienne de la liberté individuelle.
+  description: >-
+    Les juges du siège sont indépendants et inamovibles. Les procureurs (le parquet) sont placés sous l'autorité du
+    garde des Sceaux, mais celui-ci ne peut plus leur donner d'instructions dans des affaires individuelles depuis 2013.
+    La Cour de cassation est au sommet de l'ordre judiciaire.
+  pouvoirs:
+    - Juger tous les citoyens, y compris les élus, et prononcer des peines d'inéligibilité
+    - "Transmettre les QPC au Conseil constitutionnel, via la Cour de cassation"
+  limites:
+    - "Le parquet applique la politique pénale définie par le gouvernement"
+  sources:
+    - { label: "Constitution, art. 64 à 66" }
+    - { label: "Loi n° 2013-669 du 25 juillet 2013 relative aux attributions du garde des Sceaux" }
+
+- id: csm
+  label: Conseil supérieur de la magistrature
+  group: controle
+  resume: Garantit l'indépendance des magistrats en encadrant leurs nominations et leur discipline.
+  description: >-
+    Pour les juges du siège, aucune nomination ne peut se faire sans son avis conforme. Pour les procureurs,
+    il ne rend qu'un avis simple, que le gouvernement suit en pratique. Cette asymétrie alimente le débat sur
+    l'indépendance du parquet.
+  nomination: "Composé de magistrats élus par leurs pairs et de personnalités extérieures nommées notamment par le président et les présidents des assemblées."
+  sources:
+    - { label: "Constitution, art. 65" }
+
+- id: cour-des-comptes
+  label: Cour des comptes
+  group: controle
+  resume: Contrôle l'usage de l'argent public et certifie les comptes de l'État et de la Sécu.
+  description: >-
+    Elle contrôle les administrations, les opérateurs et les organismes de Sécurité sociale et publie des rapports
+    souvent très commentés. Elle assiste le Parlement et le gouvernement. Elle ne peut pas imposer ses recommandations,
+    mais elle pèse fortement sur le débat budgétaire.
+  nomination: "Magistrats inamovibles. Premier président nommé en Conseil des ministres."
+  sources:
+    - { label: "Constitution, art. 47-2" }
+
+- id: cnccfp
+  label: CNCCFP
+  group: controle
+  resume: Commission nationale des comptes de campagne et des financements politiques.
+  description: >-
+    Elle vérifie les comptes de campagne des candidats et les comptes des partis. Le rejet d'un compte prive le candidat
+    du remboursement de ses dépenses par l'État et peut mener à une inéligibilité prononcée par le juge électoral.
+
+# ─── Autorités indépendantes ─────────────────────────────────────────────
+
+- id: hatvp
+  label: HATVP
+  group: autorites
+  resume: Haute Autorité pour la transparence de la vie publique.
+  description: >-
+    Elle reçoit les déclarations de patrimoine et d'intérêts des ministres, parlementaires, grands élus et hauts
+    fonctionnaires. Elle contrôle le « pantouflage », c'est-à-dire le passage du public au privé, et tient le
+    répertoire des représentants d'intérêts (lobbies).
+  nomination: "Président nommé par décret du président de la République, avec un droit de veto des commissions parlementaires (art. 13)."
+  sources:
+    - { label: "Loi n° 2013-907 du 11 octobre 2013 relative à la transparence de la vie publique" }
+    - { label: "Loi n° 2016-1691 du 9 décembre 2016 (dite Sapin II)" }
+
+- id: arcom
+  label: Arcom
+  group: autorites
+  resume: Régulateur de l'audiovisuel et du numérique.
+  description: >-
+    L'Arcom attribue les fréquences de la TNT, veille au pluralisme et au respect des temps de parole politique,
+    et peut sanctionner les chaînes. En 2024, elle a refusé de renouveler la fréquence de C8, une décision qui
+    illustre l'étendue de son pouvoir.
+  nomination: "9 membres. Président nommé par le président de la République (art. 13), les autres par les présidents des assemblées, le Conseil d'État et la Cour de cassation."
+
+- id: cnil
+  label: CNIL
+  group: autorites
+  resume: Protège les données personnelles et applique le RGPD.
+  description: >-
+    Elle peut contrôler les entreprises et les administrations et infliger des amendes, parfois de plusieurs
+    dizaines de millions d'euros, aux géants du numérique.
+  nomination: "Collège de 18 membres. Président nommé par décret du président de la République."
+
+- id: autorite-concurrence
+  label: Autorité de la concurrence
+  group: autorites
+  resume: Sanctionne les ententes et abus de position dominante et contrôle les fusions.
+  description: >-
+    Elle peut infliger des amendes allant jusqu'à 10 % du chiffre d'affaires mondial et bloquer ou conditionner les
+    rachats d'entreprises. Elle travaille en lien avec la Commission européenne, compétente pour les plus grosses opérations.
+  nomination: "Président nommé par décret du président de la République, avec la procédure de l'art. 13."
+
+- id: defenseur-des-droits
+  label: Défenseur des droits
+  group: autorites
+  resume: Peut être saisi gratuitement par toute personne s'estimant lésée par une administration.
+  description: >-
+    Il traite les réclamations contre les services publics, les discriminations, les atteintes aux droits des
+    enfants et la déontologie des forces de sécurité. Il émet des recommandations qui ne sont pas contraignantes
+    mais sont rendues publiques.
+  nomination: "Nommé par le président de la République pour 6 ans, non renouvelable (art. 71-1), avec la procédure de l'art. 13."
+  sources:
+    - { label: "Constitution, art. 71-1" }
+
+- id: banque-de-france
+  label: Banque de France
+  group: autorites
+  resume: Banque centrale nationale, membre de l'Eurosystème.
+  description: >-
+    Depuis l'euro, la politique monétaire se décide à la BCE, où siège le gouverneur de la Banque de France.
+    Celle-ci supervise les banques et publie des analyses économiques influentes.
+  nomination: "Gouverneur nommé par décret du président de la République, avec la procédure de l'art. 13."
+
+# ─── Territoires ─────────────────────────────────────────────────────────
+
+- id: commune
+  label: Communes & intercommunalités
+  group: territoires
+  resume: Environ 35 000 communes. Les maires sont les élus qui inspirent le plus confiance, selon les enquêtes.
+  description: >-
+    Urbanisme et permis de construire, écoles primaires, voirie, action sociale de proximité, subventions aux
+    associations locales. Les communes s'administrent librement mais dépendent largement des dotations de l'État,
+    d'autant plus depuis la suppression de la taxe d'habitation sur les résidences principales. Leurs élus sont
+    l'essentiel du collège qui élit les sénateurs.
+  nomination: "Conseil municipal élu pour 6 ans, qui élit le maire."
+  pouvoirs:
+    - "Libre administration (art. 72)"
+    - Délivre les permis de construire, fixe certains impôts locaux
+    - "Les maires parrainent les candidats à la présidentielle (500 signatures nécessaires)"
+  limites:
+    - "Contrôle de légalité du préfet"
+    - Ressources fortement dépendantes de l'État
+  sources:
+    - { label: "Constitution, art. 72 à 72-2" }
+
+- id: departement
+  label: Départements
+  group: territoires
+  resume: Chefs de file de l'action sociale (RSA, autonomie, protection de l'enfance).
+  description: >-
+    Les départements versent le RSA, l'APA (personnes âgées) et la PCH (handicap), gèrent l'aide sociale à l'enfance,
+    les collèges et les routes départementales. Leurs dépenses sociales augmentent plus vite que les compensations
+    de l'État, ce qui crée des tensions financières récurrentes.
+  nomination: "Conseillers départementaux élus pour 6 ans, en binômes paritaires."
+
+- id: region
+  label: Régions
+  group: territoires
+  resume: Développement économique, lycées, transports régionaux, formation.
+  description: >-
+    Depuis la loi NOTRe (2015), les régions sont chefs de file du développement économique et des aides aux entreprises.
+    Elles gèrent les lycées, les TER et une partie de la formation professionnelle. Elles gèrent aussi une grande part
+    des fonds européens.
+  nomination: "Conseillers régionaux élus pour 6 ans au scrutin de liste."
+
+# ─── Protection sociale & paritarisme ────────────────────────────────────
+
+- id: securite-sociale
+  label: Sécurité sociale
+  group: social
+  resume: Maladie, retraite de base, famille, accidents du travail, autonomie. Un budget supérieur à celui de l'État.
+  description: >-
+    Créée en 1945, la Sécurité sociale était à l'origine gérée par les représentants des salariés. Elle est financée
+    par les cotisations sociales, la CSG et des impôts affectés. Depuis 1996, c'est le Parlement qui vote chaque année
+    son budget (LFSS) et l'objectif de dépenses d'assurance maladie (ONDAM). Les syndicats et le patronat siègent
+    encore dans les conseils des caisses, mais l'État fixe l'essentiel des règles.
+  pouvoirs:
+    - Verse les prestations (soins, retraites de base, allocations familiales)
+    - "Collecte les cotisations, via l'Urssaf"
+  limites:
+    - "Budget voté par le Parlement (art. 47-1)"
+    - "Directeurs des caisses nationales nommés par l'État"
+  sources:
+    - { label: "Constitution, art. 34 et 47-1" }
+
+- id: unedic
+  label: Unédic
+  group: social
+  resume: Assurance chômage, gérée par les syndicats et le patronat… sous cadrage de l'État.
+  description: >-
+    Association paritaire qui définit et finance l'assurance chômage. France Travail verse les allocations pour son compte.
+    Elle est financée par les contributions patronales et une part de CSG. Depuis 2018, les partenaires sociaux négocient
+    dans le cadre fixé par le gouvernement, qui peut reprendre la main par décret.
+  nomination: "Conseil d'administration composé à parts égales de représentants des syndicats et des organisations patronales."
+  sources:
+    - { label: "Loi n° 2018-771 du 5 septembre 2018 pour la liberté de choisir son avenir professionnel" }
+
+- id: agirc-arrco
+  label: Agirc-Arrco
+  group: social
+  resume: Retraite complémentaire des salariés du privé, gérée uniquement par les partenaires sociaux.
+  description: >-
+    C'est le cas le plus pur de paritarisme. Syndicats et patronat fixent seuls les cotisations, la valeur du point et
+    les règles, et gèrent d'importantes réserves. L'État n'en fixe pas les règles, mais ses réformes, comme le report
+    de l'âge légal, modifient son équilibre financier.
+
+# ─── Société civile & influence ──────────────────────────────────────────
+
+- id: syndicats
+  label: Syndicats de salariés
+  group: societe
+  resume: CFDT, CGT, FO, CFE-CGC, CFTC, Unsa, FSU, Solidaires… Environ 10 % de syndiqués.
+  description: >-
+    Le taux de syndicalisation est faible, mais les syndicats pèsent beaucoup plus que leur nombre d'adhérents.
+    Ils négocient les accords collectifs, qui s'appliquent à tous les salariés couverts, cogèrent l'assurance chômage
+    et les retraites complémentaires, siègent dans les caisses de Sécu et doivent être consultés avant les réformes
+    du travail. Leur représentativité est mesurée par les élections professionnelles.
+  pouvoirs:
+    - Signer des accords collectifs applicables à tous les salariés couverts
+    - "Concertation obligatoire avant les réformes du travail (art. L1 du Code du travail)"
+    - Cogérer l'Unédic et l'Agirc-Arrco
+    - Mobiliser, faire grève et manifester
+  limites:
+    - "La concertation n'oblige pas le gouvernement à suivre leur avis"
+  sources:
+    - { label: "Code du travail, art. L1" }
+
+- id: patronat
+  label: Organisations patronales
+  group: societe
+  resume: MEDEF, CPME, U2P. L'autre moitié du paritarisme.
+  description: >-
+    Elles représentent les employeurs dans les négociations interprofessionnelles et de branche, cogèrent les organismes
+    paritaires et sont consultées sur les réformes. Elles sont aussi un lobby majeur sur la fiscalité des entreprises et
+    les cotisations.
+  sources:
+    - { label: "Code du travail, art. L1" }
+
+- id: entreprises
+  label: Entreprises
+  group: societe
+  resume: Employeurs, contribuables, demandeurs d'autorisations et d'aides publiques.
+  description: >-
+    Elles versent les cotisations patronales et l'impôt sur les sociétés, sollicitent des autorisations (usines,
+    projets d'aménagement) et des aides publiques, et financent l'essentiel des activités de lobbying.
+
+- id: associations
+  label: Associations
+  group: societe
+  resume: Environ 1,5 million d'associations, dont beaucoup dépendent de subventions publiques.
+  description: >-
+    Elles couvrent le sport, la culture, l'action sociale, l'environnement, la défense des droits… Beaucoup vivent en
+    partie de subventions de l'État et des collectivités. Depuis 2021, toute association subventionnée doit signer un
+    « contrat d'engagement républicain ».
+  sources:
+    - { label: "Loi n° 2021-1109 du 24 août 2021 confortant le respect des principes de la République, art. 12" }
+
+- id: lobbies
+  label: Représentants d'intérêts (lobbies)
+  group: societe
+  resume: Fédérations professionnelles, cabinets de conseil, ONG, grandes entreprises…
+  description: >-
+    Ils cherchent à influencer les décisions publiques : rendez-vous avec les cabinets ministériels, auditions
+    parlementaires, notes, et parfois amendements « clés en main ». Depuis la loi Sapin II (2016), ils doivent
+    s'inscrire au répertoire de la HATVP et déclarer leurs actions.
+  sources:
+    - { label: "Loi n° 2016-1691 du 9 décembre 2016 (dite Sapin II)" }
+
+- id: cese
+  label: CESE
+  group: societe
+  resume: Conseil économique, social et environnemental, la « troisième assemblée ».
+  description: >-
+    Il réunit des représentants des salariés, des entreprises, des associations et de l'environnement. Il rend des avis
+    au gouvernement et au Parlement, organise des conventions citoyennes et peut être saisi par pétition
+    (150 000 signatures). Ses avis ne sont jamais contraignants.
+  nomination: "175 membres désignés pour 5 ans, notamment par les syndicats, les organisations patronales et les associations."
+  sources:
+    - { label: "Constitution, art. 69 à 71" }
+
+- id: medias
+  label: Médias
+  group: societe
+  resume: Presse, radio, télévision, plateformes. Ils façonnent l'agenda politique.
+  description: >-
+    Les médias choisissent les sujets qui font débat et donnent de la visibilité aux acteurs. L'audiovisuel est régulé
+    par l'Arcom. La concentration de la propriété des grands médias privés entre quelques groupes est un sujet récurrent
+    du débat public.
+
+# ─── Europe & international ──────────────────────────────────────────────
+
+- id: ue
+  label: Union européenne
+  group: europe
+  resume: Commission, Conseil de l'UE et Parlement européen. Le droit de l'UE prime sur la loi française.
+  description: >-
+    La France a transféré des compétences à l'UE (marché intérieur, concurrence, commerce, agriculture, monnaie…).
+    Les règlements européens s'appliquent directement et les directives doivent être transposées. Les règles
+    budgétaires européennes encadrent le déficit et la dette. Le gouvernement français participe à toutes les
+    décisions au Conseil de l'UE, et le président au Conseil européen.
+  pouvoirs:
+    - "Adopte des règlements et directives qui priment sur la loi nationale"
+    - "Surveille les budgets nationaux : procédure pour déficit excessif ouverte contre la France en 2024"
+  sources:
+    - { label: "Constitution, art. 88-1" }
+
+- id: cjue
+  label: Cour de justice de l'UE
+  group: europe
+  resume: Interprète le droit de l'UE et peut condamner la France.
+  description: >-
+    Saisie par les juges nationaux ou par la Commission (recours en manquement), elle garantit l'application uniforme du
+    droit de l'UE. Une loi française contraire au droit de l'UE doit être écartée par tout juge français.
+
+- id: bce
+  label: Banque centrale européenne
+  group: europe
+  resume: Fixe les taux d'intérêt de la zone euro. Elle est indépendante des gouvernements.
+  description: >-
+    La BCE décide de la politique monétaire de la zone euro. Les traités lui interdisent de financer directement les États.
+    La France doit donc emprunter sur les marchés, ce qui donne un poids réel aux taux d'intérêt et aux agences de notation.
+  sources:
+    - { label: "Traité sur le fonctionnement de l'UE, art. 123 et 130" }
+
+- id: cedh
+  label: Cour européenne des droits de l'homme
+  group: europe
+  resume: Juge le respect de la Convention européenne des droits de l'homme (Conseil de l'Europe, distinct de l'UE).
+  description: >-
+    Tout justiciable peut la saisir après avoir épuisé les recours nationaux. Ses condamnations obligent souvent la France
+    à changer sa loi. Par exemple, la réforme de 2011 de la garde à vue, qui a rendu l'avocat présent dès le début, a suivi
+    ses arrêts et une décision du Conseil constitutionnel.

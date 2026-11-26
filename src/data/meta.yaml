@@ -1,0 +1,28 @@
+# Familles d'acteurs (les « zones » de la carte)
+# zone: [colonne, ligne] place la famille sur la carte ; cols: nombre de colonnes à l'intérieur de la zone.
+# Les entités sont disposées dans l'ordre du fichier entites.yaml.
+groups:
+  - { id: citoyens, label: "Citoyens & élections", color: "#5b8def", zone: [0, 2], cols: 1 }
+  - { id: executif, label: "Exécutif", color: "#d1495b", zone: [1, 1], cols: 3 }
+  - { id: administration, label: "Administration d'État", color: "#e07a3f", zone: [2, 1], cols: 4 }
+  - { id: parlement, label: "Parlement", color: "#2a9d8f", zone: [0, 1], cols: 1 }
+  - { id: controle, label: "Juges & contrôle", color: "#6c4ab6", zone: [1, 0], cols: 4 }
+  - { id: autorites, label: "Autorités indépendantes", color: "#8e6c8a", zone: [2, 0], cols: 3 }
+  - { id: territoires, label: "Territoires", color: "#5c9e3d", zone: [1, 2], cols: 3 }
+  - { id: social, label: "Protection sociale & paritarisme", color: "#c9a227", zone: [2, 2], cols: 3 }
+  - { id: societe, label: "Société civile & influence", color: "#7a7d85", zone: [1, 3], cols: 4 }
+  - { id: europe, label: "Europe & international", color: "#1f5fa8", zone: [0, 0], cols: 2 }
+
+# Types de relations : c'est le cœur de l'atlas.
+# Chaque relation se lit « source → libellé → cible ».
+relationTypes:
+  - { id: elit, label: "élit", color: "#5b8def" }
+  - { id: nomme, label: "nomme / révoque", color: "#d1495b" }
+  - { id: dirige, label: "dirige / donne des instructions", color: "#e07a3f" }
+  - { id: impose, label: "s'impose à / peut passer outre", color: "#b5179e" }
+  - { id: bloque, label: "peut bloquer, censurer ou dissoudre", color: "#111111", line: dashed }
+  - { id: controle, label: "contrôle / juge / autorise", color: "#6c4ab6" }
+  - { id: finance, label: "finance / fixe le budget de", color: "#2e9e4f" }
+  - { id: consulte, label: "consulte / conseille", color: "#2a9d8f", line: dotted }
+  - { id: cogere, label: "cogère", color: "#c9a227" }
+  - { id: influence, label: "influence / fait pression sur", color: "#8a8f98", line: dotted }

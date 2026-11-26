@@ -1,0 +1,973 @@
+# Relations entre entités. Se lisent : from → label → to.
+# Types possibles : voir meta.yaml (elit, nomme, dirige, impose, bloque, controle, finance, consulte, cogere, influence).
+
+# ─── Élections ───────────────────────────────────────────────────────────
+
+- id: electeurs-elisent-president
+  from: electeurs
+  to: president
+  type: elit
+  label: élisent au suffrage direct
+  explication: >-
+    Depuis 1962, le président est élu au suffrage universel direct. C'est ce qui lui donne sa légitimité et son poids
+    politique. Le quinquennat (2000) et le calendrier électoral (2002) placent les législatives juste après la
+    présidentielle, pour favoriser une majorité alignée.
+  source: { label: "Constitution, art. 6 et 7" }
+
+- id: electeurs-elisent-an
+  from: electeurs
+  to: assemblee-nationale
+  type: elit
+  label: élisent les 577 députés
+  explication: >-
+    Scrutin uninominal majoritaire à deux tours, par circonscription. Ce mode de scrutin produisait en général des
+    majorités nettes. Mais en 2022 la majorité présidentielle n'est que relative, et la dissolution de 2024 a produit
+    une Assemblée divisée en trois blocs, sans majorité. C'est le vote qui détermine le plus directement si un
+    président pourra gouverner.
+  source: { label: "Constitution, art. 24" }
+
+- id: electeurs-elisent-communes
+  from: electeurs
+  to: commune
+  type: elit
+  label: élisent les conseils municipaux
+  explication: >-
+    Les municipales ont lieu tous les 6 ans. Elles ont un effet indirect majeur : les élus municipaux forment l'essentiel
+    du collège qui élit les sénateurs.
+
+- id: electeurs-elisent-departements
+  from: electeurs
+  to: departement
+  type: elit
+  label: élisent les conseils départementaux
+  explication: "Élections départementales tous les 6 ans, avec un binôme femme-homme par canton."
+
+- id: electeurs-elisent-regions
+  from: electeurs
+  to: region
+  type: elit
+  label: élisent les conseils régionaux
+  explication: "Élections régionales tous les 6 ans, au scrutin de liste avec prime majoritaire."
+
+- id: electeurs-elisent-ue
+  from: electeurs
+  to: ue
+  type: elit
+  label: élisent les eurodéputés
+  explication: >-
+    La France élit 81 députés européens sur une liste nationale. Le Parlement européen co-décide de la plupart des
+    textes européens avec le Conseil de l'UE, où siègent les gouvernements.
+
+- id: communes-elisent-senat
+  from: commune
+  to: senat
+  type: elit
+  label: élisent les sénateurs (grands électeurs)
+  explication: >-
+    Le Sénat est élu au suffrage indirect par environ 162 000 grands électeurs. Plus de 95 % sont des délégués des conseils
+    municipaux. Les sénateurs ont donc tout intérêt à défendre les communes et les élus locaux, ce qui explique en
+    partie leurs positions sur les dotations, l'urbanisme ou la décentralisation.
+  source: { label: "Constitution, art. 24 ; Code électoral, art. L280" }
+
+- id: departements-elisent-senat
+  from: departement
+  to: senat
+  type: elit
+  label: participent à l'élection des sénateurs
+  explication: "Les conseillers départementaux et régionaux sont aussi grands électeurs, mais ils sont bien moins nombreux que les délégués municipaux."
+  source: { label: "Code électoral, art. L280" }
+
+- id: maires-parrainent-president
+  from: commune
+  to: president
+  type: bloque
+  label: "filtrent les candidatures (500 parrainages)"
+  explication: >-
+    Pour être candidat à la présidentielle, il faut 500 signatures d'élus, principalement des maires, issues d'au moins
+    30 départements. Depuis 2016, ces parrainages sont rendus publics, ce qui rend certains maires plus réticents.
+  source: { label: "Loi n° 62-1292 du 6 novembre 1962, art. 3" }
+
+- id: partis-investissent-an
+  from: partis
+  to: assemblee-nationale
+  type: influence
+  label: investissent les candidats, imposent la discipline de vote
+  explication: >-
+    Sans investiture, il est difficile d'être élu député. Une fois élus, les députés se regroupent en groupes
+    parlementaires, qui décident des consignes de vote. Ce sont les accords entre partis qui font ou défont les majorités.
+
+- id: etat-finance-partis
+  from: gouvernement
+  to: partis
+  type: finance
+  label: verse l'aide publique aux partis
+  explication: >-
+    L'aide publique aux partis est inscrite chaque année en loi de finances. Une première moitié est répartie selon les
+    voix obtenues aux législatives, pour les partis ayant obtenu au moins 1 % dans au moins 50 circonscriptions. La seconde
+    est répartie selon le nombre de parlementaires. Le résultat des législatives détermine donc les moyens des partis
+    pour les cinq ans qui suivent.
+  source: { label: "Loi n° 88-227 du 11 mars 1988, art. 8 et 9" }
+
+- id: cnccfp-controle-partis
+  from: cnccfp
+  to: partis
+  type: controle
+  label: contrôle les comptes de campagne et des partis
+  explication: >-
+    Dépassement du plafond de dépenses, dons interdits : un compte rejeté entraîne la perte du remboursement public
+    et peut conduire le juge à déclarer le candidat inéligible.
+
+# ─── Exécutif ────────────────────────────────────────────────────────────
+
+- id: president-nomme-pm
+  from: president
+  to: premier-ministre
+  type: nomme
+  label: nomme
+  explication: >-
+    Le président choisit librement le Premier ministre. Il ne peut juridiquement mettre fin à ses fonctions que si le
+    Premier ministre présente la démission du gouvernement. En pratique, hors cohabitation, le Premier ministre démissionne
+    quand le président le lui demande. Mais un Premier ministre doit pouvoir survivre à une motion de censure : sans
+    majorité, le président doit composer.
+  source: { label: "Constitution, art. 8" }
+
+- id: president-nomme-gouvernement
+  from: president
+  to: gouvernement
+  type: nomme
+  label: nomme les ministres (sur proposition du PM)
+  explication: "Les ministres sont nommés par le président sur proposition du Premier ministre. En cohabitation, le président a peu de marge sur leur choix, sauf, par tradition, pour la Défense et les Affaires étrangères."
+  source: { label: "Constitution, art. 8" }
+
+- id: president-preside-conseil
+  from: president
+  to: gouvernement
+  type: dirige
+  label: préside le Conseil des ministres
+  explication: >-
+    Le Conseil des ministres, présidé chaque semaine par le président, adopte les projets de loi et les décrets
+    les plus importants et procède aux nominations. Hors cohabitation, c'est l'Élysée qui fixe les grandes orientations.
+  source: { label: "Constitution, art. 9 et 13" }
+
+- id: pm-dirige-gouvernement
+  from: premier-ministre
+  to: gouvernement
+  type: dirige
+  label: dirige l'action du gouvernement
+  explication: "Le Premier ministre coordonne les ministres, arbitre leurs désaccords, notamment budgétaires, et exerce le pouvoir réglementaire."
+  source: { label: "Constitution, art. 21" }
+
+- id: president-dissout-an
+  from: president
+  to: assemblee-nationale
+  type: bloque
+  label: peut dissoudre
+  explication: >-
+    Le président peut dissoudre l'Assemblée après avoir consulté le Premier ministre et les présidents des assemblées.
+    Il ne peut pas recommencer dans l'année qui suit les nouvelles élections. C'est un pari : en 1997, la dissolution
+    a amené une cohabitation, et en 2024 une Assemblée encore plus fragmentée.
+  source: { label: "Constitution, art. 12" }
+
+- id: president-referendum
+  from: president
+  to: electeurs
+  type: consulte
+  label: peut soumettre une loi au référendum
+  explication: >-
+    Le président peut soumettre un projet de loi au référendum, mais seulement sur proposition du gouvernement ou des
+    deux assemblées, et dans un champ limité : organisation des pouvoirs publics, politique économique, sociale ou
+    environnementale, services publics, ratification de traités. Le dernier référendum date de 2005, et le « non »
+    l'a emporté.
+  source: { label: "Constitution, art. 11" }
+
+- id: president-nomme-cc
+  from: president
+  to: conseil-constitutionnel
+  type: nomme
+  label: nomme 3 membres, dont le président
+  explication: "Le président de la République nomme 3 des 9 membres du Conseil constitutionnel, ainsi que son président, qui a voix prépondérante en cas de partage."
+  source: { label: "Constitution, art. 56" }
+
+- id: an-nomme-cc
+  from: assemblee-nationale
+  to: conseil-constitutionnel
+  type: nomme
+  label: son président nomme 3 membres
+  explication: "Le président de l'Assemblée nomme 3 membres, après un avis de la commission des lois qui peut s'y opposer à la majorité des 3/5."
+  source: { label: "Constitution, art. 56" }
+
+- id: senat-nomme-cc
+  from: senat
+  to: conseil-constitutionnel
+  type: nomme
+  label: son président nomme 3 membres
+  explication: "Le président du Sénat nomme 3 membres, selon la même procédure."
+  source: { label: "Constitution, art. 56" }
+
+- id: president-nomme-prefets
+  from: president
+  to: prefet
+  type: nomme
+  label: nomme (et peut relever à tout moment)
+  explication: >-
+    Les préfets sont nommés par décret du président en Conseil des ministres. Leur emploi est « à la décision du
+    gouvernement » : ils peuvent être mutés ou relevés du jour au lendemain, sans motif ni procédure. Les mouvements
+    préfectoraux sont fréquents. La carrière d'un préfet dépend donc directement de la confiance de l'exécutif.
+  source: { label: "Constitution, art. 13 ; décret n° 64-805 du 29 juillet 1964" }
+
+- id: president-nomme-autorites
+  from: president
+  to: arcom
+  type: nomme
+  label: nomme le président
+  explication: >-
+    Le président de la République nomme les dirigeants de nombreuses autorités « indépendantes » : Arcom, HATVP, CNIL,
+    Autorité de la concurrence, Défenseur des droits… Une fois nommés, ils sont irrévocables pendant leur mandat, ce qui
+    garantit leur indépendance. Le choix initial reste politique.
+  source: { label: "Constitution, art. 13 ; loi organique n° 2010-838 du 23 juillet 2010" }
+
+- id: president-nomme-ddd
+  from: president
+  to: defenseur-des-droits
+  type: nomme
+  label: nomme pour 6 ans
+  explication: "Mandat de 6 ans non renouvelable. Le Défenseur des droits ne peut être ni révoqué ni reconduit, ce qui garantit son indépendance."
+  source: { label: "Constitution, art. 71-1" }
+
+- id: president-nomme-bdf
+  from: president
+  to: banque-de-france
+  type: nomme
+  label: nomme le gouverneur
+  explication: "Le gouverneur de la Banque de France est nommé par décret pour 6 ans, après audition par les commissions des finances."
+  source: { label: "Constitution, art. 13" }
+
+- id: parlement-veto-nominations
+  from: assemblee-nationale
+  to: president
+  type: bloque
+  label: "peut bloquer certaines nominations (art. 13)"
+  explication: >-
+    Pour une cinquantaine d'emplois (dirigeants des autorités indépendantes, Banque de France, grandes entreprises publiques…),
+    les commissions des deux assemblées auditionnent le candidat. Elles peuvent bloquer la nomination si les votes négatifs
+    atteignent les 3/5 des suffrages exprimés. Ce seuil est très élevé et rarement atteint.
+  source: { label: "Constitution, art. 13 al. 5" }
+
+- id: president-europe
+  from: president
+  to: ue
+  type: influence
+  label: siège au Conseil européen
+  explication: "Le président représente la France au Conseil européen, qui fixe les grandes orientations de l'UE. Il négocie et ratifie les traités."
+  source: { label: "Constitution, art. 52" }
+
+# ─── Fabrique de la loi ──────────────────────────────────────────────────
+
+- id: gouvernement-propose-loi
+  from: gouvernement
+  to: assemblee-nationale
+  type: impose
+  label: propose les lois et maîtrise l'agenda
+  explication: >-
+    L'essentiel des lois adoptées sont des projets du gouvernement, et non des propositions de parlementaires.
+    Le gouvernement fixe l'ordre du jour deux semaines sur quatre, peut imposer un vote unique sur un texte (art. 44.3)
+    et est le seul à pouvoir proposer des dépenses nouvelles. Les amendements parlementaires qui créent une charge ou
+    réduisent une recette sont irrecevables (art. 40).
+  source: { label: "Constitution, art. 39, 40, 44, 48" }
+
+- id: gouvernement-consulte-ce
+  from: gouvernement
+  to: conseil-etat
+  type: consulte
+  label: doit le consulter sur chaque projet de loi
+  explication: >-
+    Avant le Conseil des ministres, tout projet de loi passe devant le Conseil d'État, qui vérifie sa solidité juridique
+    et sa constitutionnalité. Son avis n'est pas contraignant, mais il est publié depuis 2015. Ignorer un avis défavorable
+    augmente fortement le risque de censure par le Conseil constitutionnel.
+  source: { label: "Constitution, art. 39" }
+
+- id: gouvernement-49-3
+  from: gouvernement
+  to: assemblee-nationale
+  type: impose
+  label: "peut forcer l'adoption (49.3)"
+  explication: >-
+    Le Premier ministre peut engager la responsabilité du gouvernement sur un texte. Celui-ci est alors adopté sans vote,
+    sauf si une motion de censure est votée dans les 24 heures. Depuis 2008, le 49.3 est utilisable sans limite sur les
+    budgets (PLF, PLFSS), mais une seule fois par session pour les autres textes. Le prix à payer est de s'exposer à la
+    censure, et sans majorité ce risque est réel.
+  source: { label: "Constitution, art. 49 al. 3" }
+
+- id: an-censure-gouvernement
+  from: assemblee-nationale
+  to: gouvernement
+  type: bloque
+  label: peut renverser (motion de censure)
+  explication: >-
+    Une motion de censure doit être signée par 1/10 des députés et votée par la majorité absolue des membres (289). Si elle
+    est adoptée, le gouvernement doit démissionner. C'est arrivé en 1962 (Pompidou) et en décembre 2024 (Barnier). Le
+    gouvernement Bayrou est quant à lui tombé en septembre 2025 sur un vote de confiance (art. 49.1). Sans majorité, chaque
+    texte important devient une négociation.
+  source: { label: "Constitution, art. 49 et 50" }
+
+- id: an-controle-gouvernement
+  from: assemblee-nationale
+  to: gouvernement
+  type: controle
+  label: contrôle et évalue
+  explication: "Questions au gouvernement, commissions d'enquête et missions d'évaluation : le Parlement contrôle l'action du gouvernement (art. 24), avec l'aide de la Cour des comptes."
+  source: { label: "Constitution, art. 24 et 51-2" }
+
+- id: senat-ralentit-an
+  from: senat
+  to: assemblee-nationale
+  type: bloque
+  label: "peut ralentir les lois (navette)"
+  explication: >-
+    Chaque loi fait des allers-retours entre les deux chambres (la « navette »). En cas de désaccord, une commission
+    mixte paritaire (7 députés, 7 sénateurs) cherche un compromis. Si elle échoue, le gouvernement peut demander à
+    l'Assemblée de statuer définitivement. Le Sénat peut donc retarder et amender, mais pas bloquer une loi ordinaire si
+    le gouvernement et l'Assemblée sont d'accord.
+  source: { label: "Constitution, art. 45" }
+
+- id: senat-veto-constitution
+  from: senat
+  to: president
+  type: bloque
+  label: peut bloquer toute révision constitutionnelle
+  explication: >-
+    Pour réviser la Constitution, le texte doit être voté dans les mêmes termes par les deux assemblées, puis approuvé
+    par référendum ou par le Congrès à la majorité des 3/5. Le Sénat dispose donc d'un veto absolu. En 2016, par exemple,
+    la révision sur la déchéance de nationalité a été abandonnée parce que l'Assemblée et le Sénat n'ont pas réussi à
+    s'accorder sur un même texte.
+  source: { label: "Constitution, art. 89" }
+
+- id: cc-censure-lois
+  from: conseil-constitutionnel
+  to: assemblee-nationale
+  type: controle
+  label: censure les lois inconstitutionnelles
+  explication: >-
+    Avant la promulgation, il peut être saisi par le président, le Premier ministre, les présidents des assemblées, ou
+    60 députés ou 60 sénateurs. C'est l'arme favorite de l'opposition. Après la promulgation, tout justiciable peut
+    soulever une QPC. En janvier 2024, il a censuré 35 articles de la loi immigration, dont la plupart étaient des
+    « cavaliers » sans lien avec le texte initial.
+  source: { label: "Constitution, art. 61 et 61-1" }
+
+- id: ce-qpc
+  from: conseil-etat
+  to: conseil-constitutionnel
+  type: consulte
+  label: transmet les QPC
+  explication: "Quand un justiciable conteste une loi devant le juge administratif, le Conseil d'État filtre la question et la transmet au Conseil constitutionnel si elle est sérieuse."
+  source: { label: "Constitution, art. 61-1" }
+
+- id: judiciaire-qpc
+  from: autorite-judiciaire
+  to: conseil-constitutionnel
+  type: consulte
+  label: "transmet les QPC (Cour de cassation)"
+  explication: "Même mécanisme devant le juge judiciaire : la Cour de cassation filtre les QPC."
+  source: { label: "Constitution, art. 61-1" }
+
+- id: ce-annule-decrets
+  from: conseil-etat
+  to: gouvernement
+  type: controle
+  label: peut annuler décrets et décisions
+  explication: >-
+    Comme juge administratif suprême, le Conseil d'État annule les décrets, arrêtés ministériels et ordonnances non
+    ratifiées qui violent la loi, la Constitution ou le droit européen. Associations, syndicats et entreprises
+    l'utilisent régulièrement pour contester les décisions du gouvernement.
+
+- id: gouvernement-politique-penale
+  from: gouvernement
+  to: autorite-judiciaire
+  type: dirige
+  label: "fixe la politique pénale (parquet)"
+  explication: >-
+    Le garde des Sceaux adresse aux procureurs des circulaires de politique pénale générale, qui fixent les priorités de
+    poursuite. Depuis 2013, il ne peut plus donner d'instructions dans les affaires individuelles. Les juges du siège,
+    eux, sont indépendants.
+  source: { label: "Code de procédure pénale, art. 30" }
+
+- id: csm-nominations
+  from: csm
+  to: autorite-judiciaire
+  type: nomme
+  label: encadre les nominations des magistrats
+  explication: >-
+    Le CSM rend un avis conforme (qui lie le gouvernement) pour les juges du siège et un avis simple pour les procureurs.
+    Une réforme pour aligner le régime des procureurs sur celui des juges est discutée depuis des années, sans aboutir.
+    Elle nécessiterait une révision constitutionnelle.
+  source: { label: "Constitution, art. 65" }
+
+- id: cdc-controle-gouvernement
+  from: cour-des-comptes
+  to: gouvernement
+  type: controle
+  label: contrôle les comptes et l'efficacité
+  explication: "La Cour certifie les comptes de l'État et de la Sécurité sociale et publie des rapports sur l'efficacité des politiques publiques. Elle ne peut pas imposer ses recommandations, mais elle fait autorité dans le débat public."
+  source: { label: "Constitution, art. 47-2" }
+
+- id: cdc-assiste-parlement
+  from: cour-des-comptes
+  to: assemblee-nationale
+  type: consulte
+  label: assiste le Parlement
+  explication: "Le Parlement peut demander des enquêtes à la Cour, qui l'éclaire sur l'exécution des lois de finances et de financement de la Sécurité sociale."
+  source: { label: "Constitution, art. 47-2" }
+
+# ─── Europe ──────────────────────────────────────────────────────────────
+
+- id: ue-prime-loi
+  from: ue
+  to: assemblee-nationale
+  type: impose
+  label: le droit de l'UE prime sur la loi
+  explication: >-
+    Dans les domaines transférés à l'UE (concurrence, marché intérieur, commerce, agriculture…), le Parlement français
+    ne peut pas voter une loi contraire au droit européen. Il doit transposer les directives. Ces règles ont été
+    adoptées avec la participation du gouvernement français au Conseil de l'UE.
+  source: { label: "Constitution, art. 88-1" }
+
+- id: ue-regles-budgetaires
+  from: ue
+  to: gouvernement
+  type: impose
+  label: encadre le déficit et la dette
+  explication: >-
+    Le pacte de stabilité fixe des repères (déficit inférieur à 3 % du PIB, dette inférieure à 60 %). Depuis la réforme
+    de 2024, chaque État s'engage sur une trajectoire de dépenses pluriannuelle. La France fait l'objet d'une procédure
+    pour déficit excessif depuis juillet 2024. Les sanctions ne sont presque jamais appliquées, mais ces règles pèsent sur
+    chaque arbitrage budgétaire.
+  source: { label: "Traité sur le fonctionnement de l'UE, art. 126" }
+
+- id: cjue-controle
+  from: cjue
+  to: assemblee-nationale
+  type: controle
+  label: fait écarter les lois contraires au droit de l'UE
+  explication: >-
+    Tout juge français doit écarter une loi contraire au droit de l'Union, depuis l'arrêt Nicolo du Conseil d'État en 1989.
+    La CJUE peut aussi condamner la France en manquement, avec des astreintes financières.
+
+- id: cedh-controle
+  from: cedh
+  to: assemblee-nationale
+  type: controle
+  label: condamne les atteintes aux droits fondamentaux
+  explication: >-
+    Les arrêts de la Cour européenne des droits de l'homme obligent la France à indemniser les victimes et, souvent, à
+    modifier sa législation : garde à vue, conditions de détention, droits des enfants nés par GPA à l'étranger…
+
+- id: bce-interdit-financement
+  from: bce
+  to: gouvernement
+  type: impose
+  label: "ne peut pas financer l'État : il emprunte sur les marchés"
+  explication: >-
+    Les traités interdisent à la BCE et aux banques centrales de prêter directement aux États. La France finance donc son
+    déficit en empruntant sur les marchés, via l'Agence France Trésor. La charge des intérêts de la dette est devenue
+    l'un des premiers postes du budget, ce qui réduit les marges pour toutes les autres dépenses.
+  source: { label: "Traité sur le fonctionnement de l'UE, art. 123" }
+
+- id: bdf-eurosysteme
+  from: banque-de-france
+  to: bce
+  type: influence
+  label: siège au conseil des gouverneurs
+  explication: "Le gouverneur de la Banque de France participe aux décisions de politique monétaire de la BCE, avec les autres gouverneurs de la zone euro."
+
+# ─── Administration & budget ─────────────────────────────────────────────
+
+- id: gouvernement-dirige-bercy
+  from: gouvernement
+  to: bercy
+  type: dirige
+  label: dirige
+  explication: "Le gouvernement « dispose de l'administration » : chaque ministre dirige les services de son ministère."
+  source: { label: "Constitution, art. 20" }
+
+- id: gouvernement-dirige-interieur
+  from: gouvernement
+  to: ministere-interieur
+  type: dirige
+  label: dirige
+  explication: "Le ministre de l'Intérieur dirige la police, la gendarmerie et le corps préfectoral."
+  source: { label: "Constitution, art. 20" }
+
+- id: gouvernement-dirige-travail
+  from: gouvernement
+  to: ministere-travail
+  type: dirige
+  label: dirige
+  explication: "Le ministre du Travail prépare les réformes du travail, de l'emploi et de l'assurance chômage."
+  source: { label: "Constitution, art. 20" }
+
+- id: gouvernement-dirige-ars
+  from: gouvernement
+  to: ars
+  type: dirige
+  label: nomme et dirige
+  explication: "Les directeurs des ARS sont nommés en Conseil des ministres et révocables. Ils appliquent la politique de santé du gouvernement et le cadre financier voté dans la LFSS."
+
+- id: bercy-dirige-db
+  from: bercy
+  to: direction-budget
+  type: dirige
+  label: dirige
+  explication: "La Direction du budget est placée sous l'autorité du ministre chargé des comptes publics."
+
+- id: bercy-dirige-dgfip
+  from: bercy
+  to: dgfip
+  type: dirige
+  label: dirige
+  explication: "La DGFiP applique la législation fiscale décidée par le Parlement, sous l'autorité du ministre."
+
+- id: db-arbitrages
+  from: direction-budget
+  to: gouvernement
+  type: consulte
+  label: prépare les arbitrages budgétaires
+  explication: >-
+    La Direction du budget fixe les « plafonds » de dépenses de chaque ministère et négocie avec eux. Les désaccords sont
+    tranchés par Matignon et parfois l'Élysée. Une politique publique qui n'obtient pas ses crédits à ce stade a peu de
+    chances d'être sauvée au Parlement, à cause de l'article 40.
+
+- id: dgfip-collecte
+  from: dgfip
+  to: gouvernement
+  type: finance
+  label: collecte les recettes fiscales
+  explication: "Impôt sur le revenu, TVA, impôt sur les sociétés et impôts locaux : la DGFiP recouvre l'essentiel des recettes de l'État et des collectivités."
+
+- id: electeurs-paient-impots
+  from: electeurs
+  to: dgfip
+  type: finance
+  label: paient l'impôt
+  explication: "Les ménages paient l'impôt sur le revenu, la TVA à chaque achat, les taxes sur l'énergie et la taxe foncière s'ils sont propriétaires."
+
+- id: gouvernement-budgets
+  from: gouvernement
+  to: assemblee-nationale
+  type: finance
+  label: "dépose les budgets (PLF et PLFSS)"
+  explication: >-
+    Chaque automne, le gouvernement dépose deux textes : le projet de loi de finances (budget de l'État) et le projet de
+    loi de financement de la Sécurité sociale. Le Parlement a 70 jours pour le premier et 50 pour le second. Au-delà, le
+    gouvernement peut les mettre en œuvre par ordonnance. En pratique, ils sont souvent adoptés par 49.3.
+  source: { label: "Constitution, art. 47 et 47-1" }
+
+- id: an-vote-lfss
+  from: assemblee-nationale
+  to: securite-sociale
+  type: finance
+  label: "vote la LFSS et l'ONDAM"
+  explication: >-
+    Depuis la réforme de 1996, le Parlement vote chaque année les recettes et les objectifs de dépenses de la Sécu, dont
+    l'ONDAM, l'objectif de dépenses d'assurance maladie. Le taux de progression de l'ONDAM détermine très concrètement
+    les moyens des hôpitaux.
+  source: { label: "Constitution, art. 34 et 47-1" }
+
+- id: etat-dotations-communes
+  from: gouvernement
+  to: commune
+  type: finance
+  label: "verse les dotations (DGF…)"
+  explication: >-
+    La dotation globale de fonctionnement (environ 27 milliards d'euros par an pour l'ensemble des collectivités) et les
+    compensations d'impôts supprimés sont fixées en loi de finances. Toute baisse ou tout gel de ces dotations est vécu
+    par les élus locaux, et donc par le Sénat, comme une atteinte à leur libre administration.
+  source: { label: "Constitution, art. 72-2" }
+
+- id: etat-finance-departements
+  from: gouvernement
+  to: departement
+  type: finance
+  label: "compense (partiellement) le RSA et l'APA"
+  explication: >-
+    Quand l'État a transféré le RSA et d'autres allocations aux départements, il s'est engagé à compenser les dépenses
+    correspondantes. Mais la compensation est calculée sur les montants de l'année du transfert, alors que les dépenses
+    ont continué d'augmenter. L'écart pèse lourdement sur les budgets départementaux.
+  source: { label: "Constitution, art. 72-2" }
+
+- id: etat-point-indice
+  from: gouvernement
+  to: agents-publics
+  type: finance
+  label: fixe le point d'indice et les effectifs
+  explication: >-
+    Le gouvernement fixe par décret, sans obligation d'accord, la valeur du point d'indice, qui sert de base aux salaires
+    des fonctionnaires. Une hausse de 1 % coûte de l'ordre de 2 milliards d'euros par an pour les trois fonctions publiques.
+    Ces décisions s'inscrivent directement dans le budget.
+
+- id: region-aides-entreprises
+  from: region
+  to: entreprises
+  type: finance
+  label: aides aux entreprises
+  explication: "Depuis la loi NOTRe (2015), les régions sont seules compétentes pour la plupart des aides directes aux entreprises, et elles gèrent une grande part des fonds européens."
+
+- id: commune-subventionne-associations
+  from: commune
+  to: associations
+  type: finance
+  label: subventionne, prête des locaux
+  explication: "Les communes sont le premier financeur public de la vie associative locale : subventions, salles, équipements sportifs."
+
+# ─── Préfet ──────────────────────────────────────────────────────────────
+
+- id: interieur-dirige-prefet
+  from: ministere-interieur
+  to: prefet
+  type: dirige
+  label: donne instructions et priorités
+  explication: >-
+    Les préfets reçoivent en permanence des circulaires, instructions et objectifs chiffrés : expulsions d'étrangers en
+    situation irrégulière, lutte contre le séparatisme, ordre public, déploiement de politiques prioritaires… Ils sont
+    évalués sur ces résultats. Quand un gouvernement change de priorités, les préfets changent de comportement.
+
+- id: prefet-legalite
+  from: prefet
+  to: commune
+  type: controle
+  label: "contrôle la légalité des actes (déféré)"
+  explication: >-
+    Depuis la décentralisation de 1982, le préfet ne peut plus annuler lui-même un acte d'une collectivité. Il doit saisir
+    le tribunal administratif (le « déféré préfectoral »). Il reçoit des millions d'actes chaque année et ne peut en
+    examiner qu'une partie : c'est lui qui choisit quels actes il examine en priorité et lesquels il conteste. Ce choix
+    lui donne une marge d'appréciation importante.
+  source: { label: "Constitution, art. 72 ; loi du 2 mars 1982" }
+
+- id: prefet-subventions-communes
+  from: prefet
+  to: commune
+  type: finance
+  label: "attribue les subventions d'investissement (DETR, DSIL…)"
+  explication: >-
+    Pour rénover une école, une salle des fêtes ou une voirie, une commune sollicite la dotation d'équipement des
+    territoires ruraux (DETR), la dotation de soutien à l'investissement local (DSIL) ou le fonds vert. Une commission
+    d'élus fixe les priorités de la DETR et est consultée sur les plus gros projets, mais c'est le préfet qui décide.
+    Les maires ont donc tout intérêt à entretenir de bonnes relations avec lui.
+  source: { label: "Code général des collectivités territoriales, art. L2334-32 et suivants" }
+
+- id: prefet-subventions-associations
+  from: prefet
+  to: associations
+  type: finance
+  label: subventionne, et peut exiger un remboursement
+  explication: >-
+    Les services de l'État dans le département subventionnent des associations (politique de la ville, prévention de la
+    délinquance, intégration…). Depuis 2021, toute association subventionnée signe un contrat d'engagement républicain.
+    Si l'administration estime qu'il a été violé, elle peut retirer la subvention et exiger le remboursement. Des préfets
+    l'ont appliqué à des associations environnementales ou militantes, et certaines de ces décisions ont été contestées
+    devant le juge.
+  source: { label: "Loi n° 2021-1109 du 24 août 2021, art. 12" }
+
+- id: prefet-ordre-public
+  from: prefet
+  to: associations
+  type: bloque
+  label: peut interdire une manifestation
+  explication: >-
+    Les manifestations sont déclarées en préfecture. Le préfet peut les interdire s'il estime qu'elles menacent l'ordre
+    public, et prendre des arrêtés restreignant des rassemblements. Ces décisions reposent sur une appréciation du risque.
+    Elles sont donc discutables, et sont régulièrement suspendues par le juge des référés.
+  source: { label: "Code de la sécurité intérieure, art. L211-1 à L211-4" }
+
+- id: prefet-autorisations
+  from: prefet
+  to: entreprises
+  type: controle
+  label: autorise ou refuse les projets
+  explication: >-
+    Usines classées, élevages, méthaniseurs, carrières, éoliennes, retenues d'eau, dérogations « espèces protégées » :
+    le préfet délivre les autorisations environnementales. Il peut aussi utiliser son pouvoir de dérogation à certaines
+    normes réglementaires depuis 2020. Ces décisions ont des gagnants et des perdants (porteurs de projet, riverains,
+    associations environnementales), et elles sont fréquemment contestées en justice.
+  source: { label: "Code de l'environnement, art. L181-1 et suivants ; décret n° 2020-412" }
+
+- id: elus-pression-prefet
+  from: commune
+  to: prefet
+  type: influence
+  label: font pression, directement ou via les sénateurs
+  explication: >-
+    Les élus locaux sont les interlocuteurs quotidiens du préfet, et ils disposent d'un relais puissant : leurs sénateurs
+    et députés, qui peuvent appeler le ministre. Un préfet en conflit ouvert avec les élus de son département prend un
+    risque pour sa carrière. Les acteurs économiques, les chambres consulaires et les associations bien implantées
+    pèsent aussi.
+
+- id: ta-controle-prefet
+  from: tribunaux-administratifs
+  to: prefet
+  type: controle
+  label: peut annuler ses décisions
+  explication: >-
+    Toute décision du préfet peut être attaquée devant le tribunal administratif. Le référé-liberté permet d'obtenir en
+    48 heures la suspension d'une décision qui porte une atteinte grave et manifestement illégale à une liberté
+    fondamentale, comme une interdiction de manifester ou une fermeture de lieu de culte. Les associations et les
+    syndicats sont des requérants fréquents.
+  source: { label: "Code de justice administrative, art. L521-2" }
+
+- id: ddd-controle-prefet
+  from: defenseur-des-droits
+  to: prefet
+  type: controle
+  label: peut enquêter et recommander
+  explication: "Saisi par un usager (délais de titres de séjour, discriminations…), le Défenseur des droits peut enquêter auprès de la préfecture et publier des recommandations. Celles-ci ne sont pas contraignantes."
+  source: { label: "Constitution, art. 71-1" }
+
+- id: gouvernement-dissout-associations
+  from: gouvernement
+  to: associations
+  type: bloque
+  label: peut dissoudre par décret
+  explication: >-
+    Le gouvernement peut dissoudre par décret en Conseil des ministres une association ou un groupement de fait dans des
+    cas prévus par la loi : appel à la violence, discrimination, terrorisme… Les dissolutions ont fortement augmenté
+    depuis 2020, et plusieurs ont été annulées par le Conseil d'État.
+  source: { label: "Code de la sécurité intérieure, art. L212-1" }
+
+# ─── Protection sociale & paritarisme ────────────────────────────────────
+
+- id: salaries-cotisent
+  from: electeurs
+  to: securite-sociale
+  type: finance
+  label: cotisent et paient la CSG
+  explication: >-
+    Une part du salaire brut est versée sous forme de cotisations, auxquelles s'ajoute la CSG, prélevée aussi sur les
+    revenus du capital et sur les pensions. Pour les syndicats, c'est du « salaire socialisé » : un argent qui appartient
+    aux travailleurs et non à l'État. Cette conception explique beaucoup de leurs réactions budgétaires.
+
+- id: entreprises-cotisent
+  from: entreprises
+  to: securite-sociale
+  type: finance
+  label: versent les cotisations patronales
+  explication: "Les cotisations patronales financent la maladie, la famille, la retraite et les accidents du travail. Elles sont collectées par l'Urssaf."
+
+- id: entreprises-unedic
+  from: entreprises
+  to: unedic
+  type: finance
+  label: versent les contributions chômage
+  explication: "Depuis 2019, l'assurance chômage n'est plus financée par des cotisations salariales mais par des contributions patronales et une part de CSG affectée par l'État."
+
+- id: exonerations-non-compensees
+  from: gouvernement
+  to: securite-sociale
+  type: impose
+  label: décide des exonérations de cotisations
+  explication: >-
+    Pour soutenir l'emploi, l'État a multiplié les allègements de cotisations patronales, qui représentent plusieurs
+    dizaines de milliards d'euros par an. En principe, il doit compenser la perte pour la Sécu (loi Veil de 1994). Mais
+    la loi de financement peut y déroger, et certaines exonérations ne sont pas compensées : elles creusent alors le
+    déficit de la Sécu, qui sert ensuite à justifier des économies.
+  source: { label: "Code de la sécurité sociale, art. L131-7" }
+
+- id: secu-ars
+  from: securite-sociale
+  to: ars
+  type: finance
+  label: "finance l'offre de soins (hôpitaux, FIR)"
+  explication: "L'Assurance maladie finance les hôpitaux et les soins de ville dans le cadre de l'ONDAM. Les ARS répartissent une partie des crédits régionaux, notamment le fonds d'intervention régional."
+
+- id: syndicats-cogere-secu
+  from: syndicats
+  to: securite-sociale
+  type: cogere
+  label: siègent dans les conseils des caisses
+  explication: >-
+    Héritage de 1945 : syndicats et patronat siègent aux conseils de la CNAM, de la CNAV, de la CNAF et des Urssaf. Leur
+    pouvoir réel a beaucoup diminué depuis les ordonnances Juppé de 1996, car c'est désormais le Parlement qui fixe le
+    budget. Mais leurs votes, comme leurs avis sur les projets de loi, restent des signaux politiques.
+
+- id: syndicats-cogere-unedic
+  from: syndicats
+  to: unedic
+  type: cogere
+  label: cogèrent l'assurance chômage
+  explication: "Les syndicats représentatifs négocient avec le patronat la convention d'assurance chômage : conditions d'accès, durée et montant des allocations."
+
+- id: patronat-cogere-unedic
+  from: patronat
+  to: unedic
+  type: cogere
+  label: cogèrent l'assurance chômage
+  explication: "Le patronat siège à parité avec les syndicats. Il pèse notamment sur le niveau des contributions employeurs."
+
+- id: syndicats-cogere-agirc
+  from: syndicats
+  to: agirc-arrco
+  type: cogere
+  label: pilotent la retraite complémentaire
+  explication: "Syndicats et patronat fixent seuls la valeur du point, le niveau des cotisations et l'usage des réserves. C'est le domaine où leur pouvoir de décision est le plus complet."
+
+- id: patronat-cogere-agirc
+  from: patronat
+  to: agirc-arrco
+  type: cogere
+  label: pilotent la retraite complémentaire
+  explication: "Le patronat cogère l'Agirc-Arrco à parité avec les syndicats."
+
+- id: gouvernement-cadre-unedic
+  from: gouvernement
+  to: unedic
+  type: impose
+  label: "fixe le cadre, et peut reprendre la main par décret"
+  explication: >-
+    Depuis 2018, le gouvernement envoie aux partenaires sociaux une « lettre de cadrage » avant chaque négociation de
+    l'assurance chômage, avec des objectifs d'économies. Si aucun accord n'est trouvé ou si l'accord n'est pas conforme,
+    le gouvernement fixe lui-même les règles par décret. C'est ce qui s'est passé pour les réformes de 2019 et 2023.
+    Le paritarisme continue, mais sous tutelle.
+  source: { label: "Code du travail, art. L5422-20-1 ; loi n° 2018-771" }
+
+- id: unedic-finance-france-travail
+  from: unedic
+  to: france-travail
+  type: finance
+  label: finance une part du budget
+  explication: >-
+    Une part des recettes de l'Unédic, fixée par l'État, finance le fonctionnement de France Travail. L'État a relevé
+    cette contribution à partir de 2024. Les syndicats et le patronat y voient une ponction sur l'argent des cotisants
+    au profit du budget de l'État.
+  source: { label: "Code du travail, art. L5422-24" }
+
+- id: travail-tutelle-france-travail
+  from: ministere-travail
+  to: france-travail
+  type: dirige
+  label: exerce la tutelle
+  explication: "L'État fixe les objectifs de France Travail par une convention tripartite avec l'Unédic, et nomme son directeur général."
+
+- id: gouvernement-agirc
+  from: gouvernement
+  to: agirc-arrco
+  type: influence
+  label: "pèse sur son équilibre, sans le piloter"
+  explication: >-
+    L'État ne fixe pas les règles de l'Agirc-Arrco, mais ses réformes (l'âge légal de départ notamment) modifient ses comptes.
+    À l'automne 2023, le gouvernement a envisagé de mettre ses excédents à contribution pour financer le minimum de pension,
+    ce que syndicats et patronat ont unanimement refusé.
+
+- id: concertation-syndicats
+  from: gouvernement
+  to: syndicats
+  type: consulte
+  label: "doit les consulter avant toute réforme du travail"
+  explication: >-
+    Tout projet de réforme du gouvernement sur le travail, l'emploi ou la formation professionnelle relevant de la
+    négociation interprofessionnelle doit être précédé d'une concertation avec les partenaires sociaux. Ceux-ci peuvent
+    alors négocier un accord. Le gouvernement peut s'en dispenser en cas d'urgence, et il n'est jamais tenu de suivre
+    leur avis.
+  source: { label: "Code du travail, art. L1 (loi Larcher, 2007)" }
+
+- id: concertation-patronat
+  from: gouvernement
+  to: patronat
+  type: consulte
+  label: doit les consulter avant toute réforme du travail
+  explication: "Même obligation de concertation que pour les syndicats (art. L1 du Code du travail)."
+  source: { label: "Code du travail, art. L1" }
+
+- id: agents-elisent-syndicats
+  from: agents-publics
+  to: syndicats
+  type: elit
+  label: "élisent leurs représentants (élections professionnelles)"
+  explication: >-
+    La représentativité des syndicats, et donc leur droit de négocier et leurs moyens, dépend des résultats aux
+    élections professionnelles, dans le public comme dans le privé. Les syndicats de la fonction publique sont donc
+    particulièrement attentifs au point d'indice et aux effectifs, ce qui explique leur vigilance sur chaque budget.
+
+- id: gouvernement-consulte-cese
+  from: gouvernement
+  to: cese
+  type: consulte
+  label: peut consulter, et doit le faire sur certains textes
+  explication: "Le CESE est obligatoirement consulté sur les projets de loi de programmation à caractère économique, social ou environnemental, et facultativement sur le reste. Ses avis ne sont pas contraignants."
+  source: { label: "Constitution, art. 69 et 70" }
+
+- id: syndicats-designent-cese
+  from: syndicats
+  to: cese
+  type: nomme
+  label: désignent une partie des membres
+  explication: "Syndicats, patronat, agriculteurs et associations désignent les membres du CESE. C'est l'une des rares arènes institutionnelles où ils siègent ensemble."
+
+# ─── Influence ───────────────────────────────────────────────────────────
+
+- id: lobbies-gouvernement
+  from: lobbies
+  to: gouvernement
+  type: influence
+  label: rencontrent ministres et cabinets
+  explication: >-
+    Le lobbying le plus efficace se fait en amont, auprès des cabinets ministériels et des administrations qui rédigent
+    les textes. Une fois un projet déposé, il est plus difficile de le modifier.
+
+- id: lobbies-parlement
+  from: lobbies
+  to: assemblee-nationale
+  type: influence
+  label: auditions, notes, amendements
+  explication: >-
+    Les représentants d'intérêts sont auditionnés par les rapporteurs et transmettent des propositions d'amendements.
+    Ils doivent déclarer ces actions dans le répertoire de la HATVP.
+
+- id: entreprises-lobbies
+  from: entreprises
+  to: lobbies
+  type: finance
+  label: financent fédérations et cabinets
+  explication: "Les grandes entreprises ont souvent leurs propres équipes d'affaires publiques. Elles financent aussi des fédérations professionnelles et des cabinets spécialisés."
+
+- id: hatvp-controle-lobbies
+  from: hatvp
+  to: lobbies
+  type: controle
+  label: tient le répertoire des lobbies
+  explication: "Le répertoire public des représentants d'intérêts recense qui fait du lobbying, auprès de qui, sur quels sujets et avec quels moyens. Les manquements sont pénalement sanctionnables."
+  source: { label: "Loi Sapin II, 2016" }
+
+- id: hatvp-controle-responsables
+  from: hatvp
+  to: gouvernement
+  type: controle
+  label: contrôle patrimoine, intérêts et pantouflage
+  explication: "Ministres, parlementaires, grands élus et hauts fonctionnaires déclarent leur patrimoine et leurs intérêts. La HATVP contrôle aussi les allers-retours entre public et privé, pour prévenir les conflits d'intérêts."
+  source: { label: "Loi n° 2013-907 du 11 octobre 2013" }
+
+- id: arcom-medias
+  from: arcom
+  to: medias
+  type: controle
+  label: régule l'audiovisuel
+  explication: "L'Arcom attribue les fréquences, contrôle le pluralisme et les temps de parole et peut sanctionner. En 2024, elle n'a pas renouvelé l'autorisation de C8 sur la TNT."
+
+- id: medias-electeurs
+  from: medias
+  to: electeurs
+  type: influence
+  label: façonnent l'agenda
+  explication: "Les médias ne disent pas seulement quoi penser, ils déterminent aussi de quoi on parle. Le choix des sujets mis en avant influence les priorités des électeurs et des responsables politiques."
+
+- id: concurrence-entreprises
+  from: autorite-concurrence
+  to: entreprises
+  type: controle
+  label: sanctionne et contrôle les fusions
+  explication: "Ententes sur les prix, abus de position dominante : amendes jusqu'à 10 % du chiffre d'affaires mondial. Elle autorise, sous conditions ou non, les rachats importants."
+  source: { label: "Code de commerce, art. L464-2" }
+
+- id: cnil-entreprises
+  from: cnil
+  to: entreprises
+  type: controle
+  label: contrôle l'usage des données
+  explication: "La CNIL contrôle le respect du RGPD par les entreprises et les administrations et peut infliger des amendes allant jusqu'à 4 % du chiffre d'affaires mondial."

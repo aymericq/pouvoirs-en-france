@@ -1,0 +1,230 @@
+# Parcours guidés : une question, puis une suite d'étapes qui éclairent un chemin dans le graphe.
+# Chaque étape liste les entités (et éventuellement les relations) à mettre en évidence.
+
+- id: president-loi
+  question: Pourquoi le président ne peut-il pas faire passer n'importe quelle loi ?
+  intro: >-
+    On imagine souvent le président comme le « patron » qui décide de tout. En réalité, une loi doit franchir une série
+    de verrous, et le président n'en tient presque aucun directement. Suivons le parcours d'une loi.
+  etapes:
+    - titre: Le président ne propose pas les lois
+      texte: >-
+        La Constitution ne donne pas l'initiative des lois au président. Elle appartient au Premier ministre et aux
+        parlementaires. Le président passe par « son » gouvernement, qu'il nomme. Mais ce gouvernement ne lui obéit
+        vraiment que si une majorité de députés le soutient. En cohabitation (1986, 1993, 1997), c'est le Premier
+        ministre qui gouvernait.
+      entites: [president, premier-ministre, gouvernement]
+      relations: [president-nomme-pm, president-preside-conseil, pm-dirige-gouvernement]
+
+    - titre: Un premier filtre juridique, le Conseil d'État
+      texte: >-
+        Avant même d'être présenté en Conseil des ministres, tout projet de loi passe devant le Conseil d'État. Il signale
+        les fragilités juridiques et les risques d'inconstitutionnalité. Son avis n'est pas contraignant, mais il est
+        public, et l'ignorer se paie souvent plus tard.
+      entites: [gouvernement, conseil-etat]
+      relations: [gouvernement-consulte-ce]
+
+    - titre: Il faut une majorité à l'Assemblée
+      texte: >-
+        Une loi doit être votée par l'Assemblée nationale. Il faut donc une majorité, soit 289 députés pour une majorité
+        absolue. Le gouvernement a de gros avantages : il maîtrise une large part de l'agenda, et lui seul peut proposer
+        des dépenses (art. 40). Mais depuis 2022, aucun camp n'a de majorité absolue, et depuis 2024 l'Assemblée est
+        divisée en trois blocs. Chaque texte devient une négociation entre partis.
+      entites: [electeurs, assemblee-nationale, partis, gouvernement]
+      relations: [electeurs-elisent-an, partis-investissent-an, gouvernement-propose-loi]
+
+    - titre: "Le 49.3 : forcer le passage, au risque de tomber"
+      texte: >-
+        Le gouvernement peut faire adopter un texte sans vote grâce au 49.3, sauf si une motion de censure est votée.
+        C'est un outil puissant, mais il est limité : une seule fois par session hors budgets. Surtout, il expose le
+        gouvernement à la censure. En décembre 2024, un 49.3 sur le budget de la Sécu a fait tomber le gouvernement
+        Barnier.
+      entites: [gouvernement, assemblee-nationale]
+      relations: [gouvernement-49-3, an-censure-gouvernement]
+
+    - titre: "Le Sénat : ralentir, et parfois bloquer"
+      texte: >-
+        Le Sénat, élu par les élus locaux, examine toutes les lois. Sur une loi ordinaire, il ne peut que la ralentir et
+        l'amender, car l'Assemblée peut avoir le dernier mot si le gouvernement le décide. Mais pour réviser la
+        Constitution, son accord est indispensable. Un président qui veut changer les règles du jeu doit donc convaincre
+        une assemblée dont il ne contrôle presque jamais la majorité.
+      entites: [senat, assemblee-nationale, commune, president]
+      relations: [senat-ralentit-an, communes-elisent-senat, senat-veto-constitution]
+
+    - titre: Le Conseil constitutionnel peut censurer
+      texte: >-
+        Une fois la loi votée, 60 députés ou 60 sénateurs (l'opposition, en pratique) peuvent saisir le Conseil
+        constitutionnel avant la promulgation. Il peut censurer des articles, voire la loi entière. Des années plus tard,
+        n'importe quel justiciable peut encore contester la loi par une QPC. Ses 9 membres sont nommés par trois autorités
+        différentes, et pour 9 ans : un président n'en nomme que 3 sur un quinquennat.
+      entites: [conseil-constitutionnel, assemblee-nationale, senat, president]
+      relations: [cc-censure-lois, president-nomme-cc, an-nomme-cc, senat-nomme-cc]
+
+    - titre: "Au-dessus de la loi : l'Europe et les droits fondamentaux"
+      texte: >-
+        Dans les domaines transférés à l'Union européenne, une loi française ne peut pas contredire le droit européen.
+        Tout juge l'écarterait, et la CJUE pourrait condamner la France. Indépendamment de l'UE, la Cour européenne des
+        droits de l'homme sanctionne les atteintes aux libertés. Les règles budgétaires européennes et le recours aux
+        marchés pour financer la dette limitent aussi ce que l'on peut promettre.
+      entites: [ue, cjue, cedh, bce, assemblee-nationale, gouvernement]
+      relations: [ue-prime-loi, cjue-controle, cedh-controle, ue-regles-budgetaires, bce-interdit-financement]
+
+    - titre: "Et le référendum ? Et la dissolution ?"
+      texte: >-
+        Le président a deux moyens de contourner un Parlement hostile, et les deux sont limités. Le référendum de l'article 11
+        exige une proposition du gouvernement ou des deux chambres, et reste cantonné à certains sujets. La dissolution
+        rend la parole aux électeurs, qui peuvent désavouer le président : c'est arrivé en 1997 et en 2024.
+      entites: [president, electeurs, assemblee-nationale]
+      relations: [president-referendum, president-dissout-an]
+  conclusion: >-
+    Avec une majorité solide à l'Assemblée, le président français est l'un des dirigeants les plus puissants des démocraties
+    occidentales. Sans elle, son pouvoir de faire la loi dépend de coalitions qu'il ne contrôle pas, et une bonne partie de
+    ce qu'il voudrait faire relève de toute façon de l'UE, de la Constitution ou du Sénat. Voter aux législatives pèse donc
+    autant que voter à la présidentielle, et peut-être davantage.
+
+- id: prefet-discretion
+  question: Pourquoi un préfet peut-il être bienveillant envers certaines organisations et pas d'autres ?
+  intro: >-
+    Le préfet est censé appliquer la loi de façon neutre, et c'est le cas. Mais la loi lui laisse des marges
+    d'appréciation, il obéit aux priorités d'un gouvernement et il vit au milieu d'un écosystème local. Voyons d'où
+    viennent ces marges.
+  etapes:
+    - titre: Nommé, et révocable, par l'exécutif
+      texte: >-
+        Le préfet est nommé en Conseil des ministres et peut être muté ou relevé du jour au lendemain, sans motif. Ce n'est
+        pas un juge indépendant : c'est un représentant du gouvernement, dont la carrière dépend de la confiance de celui-ci.
+      entites: [president, prefet, ministere-interieur]
+      relations: [president-nomme-prefets]
+
+    - titre: Il applique les priorités du gouvernement du moment
+      texte: >-
+        Circulaires, instructions et objectifs chiffrés : le ministère de l'Intérieur indique aux préfets ce qui compte
+        (ordre public, éloignement des étrangers, lutte contre le séparatisme, accélération de projets industriels…).
+        Deux préfets traitant la même association peuvent agir différemment selon les consignes reçues et la période.
+      entites: [gouvernement, ministere-interieur, prefet]
+      relations: [gouvernement-dirige-interieur, interieur-dirige-prefet]
+
+    - titre: Il tient une partie des cordons de la bourse
+      texte: >-
+        Le préfet choisit quels projets communaux reçoivent une subvention d'investissement (DETR, DSIL, fonds vert), et
+        ses services subventionnent des associations. Depuis 2021, il peut exiger le remboursement d'une subvention s'il
+        estime que l'association a violé le contrat d'engagement républicain. Ces choix sont légaux, mais ils ne sont pas
+        mécaniques.
+      entites: [prefet, commune, associations]
+      relations: [prefet-subventions-communes, prefet-subventions-associations]
+
+    - titre: Il autorise, refuse ou interdit
+      texte: >-
+        Installations industrielles, élevages, éoliennes, retenues d'eau, manifestations : de nombreuses activités
+        dépendent d'une autorisation ou d'une absence d'interdiction préfectorale. Ces décisions reposent sur une
+        appréciation (risque pour l'ordre public, intérêt du projet, impact environnemental), et depuis 2020 il peut même
+        déroger à certaines normes. Un même dossier peut donc recevoir des réponses différentes selon le préfet.
+      entites: [prefet, entreprises, associations]
+      relations: [prefet-autorisations, prefet-ordre-public]
+
+    - titre: Il choisit ce qu'il contrôle
+      texte: >-
+        Le préfet reçoit des millions d'actes des collectivités chaque année et ne peut pas tout examiner. Il cible ses
+        contrôles et décide quels actes il conteste devant le tribunal. Fermer les yeux sur une délibération ou la déférer
+        au juge, c'est aussi un choix.
+      entites: [prefet, commune, tribunaux-administratifs]
+      relations: [prefet-legalite]
+
+    - titre: Les relations locales comptent
+      texte: >-
+        Maires, parlementaires, chambres consulaires, grandes entreprises, associations bien implantées : le préfet travaille
+        avec eux au quotidien. Les élus locaux ont un relais redoutable, les sénateurs, qu'ils élisent et qui peuvent appeler
+        le ministre. Un acteur influent et bien connecté obtient plus facilement une écoute attentive.
+      entites: [commune, prefet, senat, entreprises]
+      relations: [elus-pression-prefet, communes-elisent-senat]
+
+    - titre: "Les garde-fous : le juge, le Défenseur des droits, la publicité"
+      texte: >-
+        Cette marge de manœuvre n'autorise pas l'arbitraire. Les décisions doivent être motivées et respecter l'égalité de
+        traitement. Elles peuvent être suspendues en 48 heures par le juge des référés, ce qui arrive régulièrement pour les
+        interdictions de manifestation, et contestées auprès du Défenseur des droits. Les organisations qui connaissent ces
+        recours, et ont les moyens de les utiliser, sont mieux protégées que les autres.
+      entites: [tribunaux-administratifs, defenseur-des-droits, prefet, conseil-etat]
+      relations: [ta-controle-prefet, ddd-controle-prefet]
+  conclusion: >-
+    Un préfet n'applique pas la loi comme un automate. Il dispose de marges d'appréciation légales, il applique des priorités
+    politiques fixées à Paris, et il est inséré dans un réseau local de relations. Savoir qui le nomme, sur quoi il est évalué
+    et devant quel juge on peut le contester explique une grande partie de ses choix.
+
+- id: syndicats-budget
+  question: Pourquoi les syndicats s'inquiètent-ils autant de certaines lignes du budget ?
+  intro: >-
+    Chaque automne, les syndicats réagissent vivement à des lignes budgétaires qui semblent techniques : exonérations,
+    ONDAM, point d'indice, Unédic… C'est qu'une grande partie de l'argent en jeu est de l'argent qu'ils considèrent comme
+    celui des salariés, et parfois qu'ils gèrent eux-mêmes.
+  etapes:
+    - titre: Il n'y a pas un budget, mais deux
+      texte: >-
+        Le gouvernement dépose chaque automne le budget de l'État (PLF) et celui de la Sécurité sociale (PLFSS). Le second
+        est plus gros que le premier. C'est le PLFSS qui fixe les recettes de la Sécu et l'objectif de dépenses de santé.
+      entites: [gouvernement, assemblee-nationale, securite-sociale]
+      relations: [gouvernement-budgets, an-vote-lfss]
+
+    - titre: La Sécu, c'est du « salaire socialisé »
+      texte: >-
+        La Sécurité sociale est financée en grande partie par des cotisations prélevées sur les salaires. Pour les syndicats,
+        héritiers de sa création en 1945, cet argent appartient aux travailleurs et non à l'État. Ils siègent encore dans les
+        caisses, même si l'État fixe l'essentiel des règles depuis 1996. Toute décision de l'État sur cet argent est donc vécue
+        comme une décision sur le salaire.
+      entites: [electeurs, entreprises, securite-sociale, syndicats]
+      relations: [salaries-cotisent, entreprises-cotisent, syndicats-cogere-secu]
+
+    - titre: Les exonérations qui creusent le « trou »
+      texte: >-
+        Pour soutenir l'emploi, l'État exonère les entreprises de dizaines de milliards de cotisations par an. Quand il ne
+        compense pas intégralement ces pertes, le déficit de la Sécu se creuse, puis sert à justifier des économies sur les
+        prestations. Les syndicats surveillent donc cette ligne de très près.
+      entites: [gouvernement, securite-sociale, entreprises]
+      relations: [exonerations-non-compensees]
+
+    - titre: "L'ONDAM : le thermostat de l'hôpital"
+      texte: >-
+        Le Parlement vote chaque année le taux de progression des dépenses d'assurance maladie. Si ce taux est inférieur
+        à la hausse naturelle des coûts (vieillissement, salaires, innovations), les hôpitaux doivent économiser, ce qui
+        touche directement les effectifs et les conditions de travail. C'est pourquoi les syndicats hospitaliers scrutent ce
+        chiffre.
+      entites: [assemblee-nationale, securite-sociale, ars]
+      relations: [an-vote-lfss, secu-ars]
+
+    - titre: "L'assurance chômage : cogérée, mais sous tutelle"
+      texte: >-
+        Syndicats et patronat gèrent l'Unédic, mais depuis 2018 dans un cadre fixé par l'État, qui peut imposer ses règles par
+        décret, comme en 2019 et 2023. L'État a aussi augmenté la part des recettes de l'Unédic qui finance France Travail.
+        Pour les syndicats, l'État décide à leur place puis prend l'argent des cotisants.
+      entites: [syndicats, patronat, unedic, gouvernement, france-travail]
+      relations: [syndicats-cogere-unedic, patronat-cogere-unedic, gouvernement-cadre-unedic, unedic-finance-france-travail]
+
+    - titre: "Les retraites complémentaires : le dernier bastion"
+      texte: >-
+        L'Agirc-Arrco est entièrement pilotée par syndicats et patronat, qui ont accumulé des réserves importantes. Quand le
+        gouvernement a envisagé en 2023 d'y puiser pour financer d'autres dépenses, syndicats et patronat ont fait front commun
+        contre lui. C'est l'un des rares sujets où ils sont aussi unanimes.
+      entites: [agirc-arrco, syndicats, patronat, gouvernement]
+      relations: [syndicats-cogere-agirc, patronat-cogere-agirc, gouvernement-agirc]
+
+    - titre: "Les fonctionnaires : le point d'indice"
+      texte: >-
+        Pour 5,7 millions d'agents publics, le salaire dépend d'une valeur fixée unilatéralement par le gouvernement. Geler le
+        point d'indice ou supprimer des postes, ce sont des économies budgétaires, et pour les syndicats de la fonction
+        publique, des pertes de pouvoir d'achat pour leurs électeurs aux élections professionnelles.
+      entites: [gouvernement, agents-publics, syndicats]
+      relations: [etat-point-indice, agents-elisent-syndicats]
+
+    - titre: Pourquoi ils interviennent tôt, et dans la rue
+      texte: >-
+        Le gouvernement doit consulter les partenaires sociaux avant de réformer le travail, mais il n'est pas tenu de suivre
+        leur avis. Au Parlement, aucun amendement ne peut augmenter une dépense (art. 40), et les budgets passent souvent par
+        49.3. Les syndicats ont donc intérêt à peser avant le dépôt des textes, au CESE, dans les médias et dans la rue,
+        plutôt que de compter sur les débats parlementaires.
+      entites: [gouvernement, syndicats, cese, assemblee-nationale, medias]
+      relations: [concertation-syndicats, gouvernement-consulte-cese, gouvernement-propose-loi, gouvernement-49-3]
+  conclusion: >-
+    Les syndicats sont à la fois gestionnaires d'une partie de la protection sociale, représentants des salariés qui la
+    financent et interlocuteurs obligés, mais pas décisionnaires, des réformes. Ils réagissent fort à des lignes budgétaires
+    techniques parce que ces lignes déplacent de l'argent qu'ils considèrent comme celui des salariés, souvent sans qu'ils
+    puissent l'empêcher par les voies institutionnelles.
