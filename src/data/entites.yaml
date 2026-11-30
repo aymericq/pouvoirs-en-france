@@ -64,7 +64,7 @@
     - "Chef des armées, négocie et ratifie les traités (art. 15 et 52)"
   limites:
     - "N'a pas l'initiative des lois : seuls le Premier ministre et les parlementaires l'ont (art. 39)"
-    - Ne peut pas révoquer juridiquement le Premier ministre
+    - "Ne peut pas révoquer juridiquement le Premier ministre. En pratique, hors cohabitation, il obtient sa démission quand il le souhaite"
     - "Une dissolution au plus par an (art. 12)"
     - "Ses lois peuvent être censurées par le Conseil constitutionnel"
     - "Irresponsable politiquement devant le Parlement, sauf destitution (art. 68)"
@@ -88,6 +88,7 @@
     - "Initiative des lois (art. 39)"
     - "Peut engager la responsabilité du gouvernement (art. 49.3)"
   limites:
+    - "Hors cohabitation, démissionne en pratique quand le président le lui demande : c'est le « fusible » de l'exécutif"
     - "Peut être renversé par une motion de censure (art. 49)"
     - "Ses décrets peuvent être annulés par le Conseil d'État"
   sources:
@@ -145,7 +146,7 @@
   group: administration
   resume: Direction générale des finances publiques. Collecte l'impôt et tient les comptes publics.
   description: >-
-    Environ 95 000 agents. Elle calcule et recouvre l'impôt sur le revenu, la TVA, l'impôt sur les sociétés et les
+    Environ 94 000 agents en 2024, contre 130 000 en 2008. Elle calcule et recouvre l'impôt sur le revenu, la TVA, l'impôt sur les sociétés et les
     impôts locaux, effectue le contrôle fiscal et tient la comptabilité de l'État et des collectivités.
   nomination: "Directeur général nommé en Conseil des ministres."
 
@@ -215,7 +216,7 @@
 - id: agents-publics
   label: Agents publics
   group: administration
-  resume: Environ 5,7 millions d'agents dans les fonctions publiques d'État, territoriale et hospitalière.
+  resume: Environ 5,8 millions d'agents (fin 2023) dans les fonctions publiques d'État, territoriale et hospitalière.
   description: >-
     Leur rémunération repose en grande partie sur la valeur du point d'indice, fixée unilatéralement par le
     gouvernement par décret. Leurs effectifs et leur masse salariale sont donc des lignes budgétaires directement
@@ -297,7 +298,7 @@
     Il a une double casquette. Il donne un avis obligatoire sur tous les projets de loi et les principaux décrets.
     Il est aussi la juridiction administrative suprême, qui peut annuler les décrets, les décisions des ministres
     et, en dernier ressort, celles des préfets.
-  nomination: "Membres recrutés principalement à la sortie de l'INSP (ex-ENA), ou nommés au tour extérieur par le gouvernement."
+  nomination: "Auditeurs sélectionnés après quelques années dans l'administration, en grande majorité d'anciens élèves de l'INSP (ex-ENA). D'autres membres sont nommés au tour extérieur par le gouvernement."
   pouvoirs:
     - "Avis obligatoire sur les projets de loi (art. 39). Ces avis sont publiés depuis 2015"
     - Annule les actes réglementaires illégaux
@@ -443,7 +444,7 @@
     associations locales. Les communes s'administrent librement mais dépendent largement des dotations de l'État,
     d'autant plus depuis la suppression de la taxe d'habitation sur les résidences principales. Leurs élus sont
     l'essentiel du collège qui élit les sénateurs.
-  nomination: "Conseil municipal élu pour 6 ans, qui élit le maire."
+  nomination: "Conseil municipal élu pour 6 ans (dernières élections : mars 2026), qui élit le maire."
   pouvoirs:
     - "Libre administration (art. 72)"
     - Délivre les permis de construire, fixe certains impôts locaux
@@ -500,7 +501,7 @@
   resume: Assurance chômage, gérée par les syndicats et le patronat… sous cadrage de l'État.
   description: >-
     Association paritaire qui définit et finance l'assurance chômage. France Travail verse les allocations pour son compte.
-    Elle est financée par les contributions patronales et une part de CSG. Depuis 2018, les partenaires sociaux négocient
+    Elle est financée par les contributions patronales et, depuis la suppression des cotisations salariales en 2018, par une part de CSG. Depuis 2018, les partenaires sociaux négocient
     dans le cadre fixé par le gouvernement, qui peut reprendre la main par décret.
   nomination: "Conseil d'administration composé à parts égales de représentants des syndicats et des organisations patronales."
   sources:
@@ -520,9 +521,10 @@
 - id: syndicats
   label: Syndicats de salariés
   group: societe
-  resume: CFDT, CGT, FO, CFE-CGC, CFTC, Unsa, FSU, Solidaires… Environ 10 % de syndiqués.
+  resume: CFDT, CGT, FO, CFE-CGC, CFTC, Unsa, FSU, Solidaires… Environ 10 % de syndiqués (près de 20 % dans la fonction publique).
   description: >-
     Le taux de syndicalisation est faible, mais les syndicats pèsent beaucoup plus que leur nombre d'adhérents.
+    Seuls cinq sont représentatifs au niveau national interprofessionnel : CFDT, CGT, FO, CFE-CGC et CFTC.
     Ils négocient les accords collectifs, qui s'appliquent à tous les salariés couverts, cogèrent l'assurance chômage
     et les retraites complémentaires, siègent dans les caisses de Sécu et doivent être consultés avant les réformes
     du travail. Leur représentativité est mesurée par les élections professionnelles.

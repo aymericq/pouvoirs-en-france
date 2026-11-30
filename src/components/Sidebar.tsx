@@ -1,5 +1,7 @@
 import { useMemo, useState } from 'react'
 import { atlas, groupById } from '../data/load'
+import { Compass } from './Compass'
+import { EntityIcon } from './EntityIcon'
 
 interface Props {
   activeTour: string | null
@@ -25,17 +27,21 @@ export function Sidebar({ activeTour, onStartTour, enabledTypes, onToggleType, o
   return (
     <aside className="sidebar">
       <header className="brand">
-        <h1>Atlas des pouvoirs</h1>
-        <p>Qui nomme qui, qui peut bloquer qui, qui finance qui : comment le pouvoir circule en France.</p>
+        <Compass className="brand-mark" />
+        <div>
+          <h1>Atlas des pouvoirs</h1>
+          <p>Qui nomme qui, qui peut bloquer qui, qui finance qui : comment le pouvoir circule en France.</p>
+        </div>
       </header>
 
       <section>
         <h2>Questions</h2>
         <ul className="tour-list">
-          {atlas.tours.map((t) => (
+          {atlas.tours.map((t, i) => (
             <li key={t.id}>
               <button className={`tour-btn ${activeTour === t.id ? 'active' : ''}`} onClick={() => onStartTour(t.id)}>
-                {t.question}
+                <span className="tour-n">{i + 1}</span>
+                <span>{t.question}</span>
               </button>
             </li>
           ))}
@@ -61,13 +67,17 @@ export function Sidebar({ activeTour, onStartTour, enabledTypes, onToggleType, o
                     setQuery('')
                   }}
                 >
-                  <span className="dot" style={{ background: groupById.get(e.group)!.color }} />
-                  {e.label}
+                  <EntityIcon id={e.id} size={30} />
+                  <span className="sr-text">
+                    <span>{e.label}</span>
+                    <span className="sr-group">{groupById.get(e.group)?.label}</span>
+                  </span>
                 </button>
               </li>
             ))}
           </ul>
         )}
+        {query.trim() && results.length === 0 && <p className="search-empty">Aucun acteur ne correspond.</p>}
       </section>
 
       <section>
@@ -80,7 +90,7 @@ export function Sidebar({ activeTour, onStartTour, enabledTypes, onToggleType, o
         <ul className="legend">
           {atlas.relationTypes.map((t) => (
             <li key={t.id}>
-              <label>
+              <label className={enabledTypes.has(t.id) ? '' : 'off'}>
                 <input type="checkbox" checked={enabledTypes.has(t.id)} onChange={() => onToggleType(t.id)} />
                 <svg width="28" height="10" aria-hidden>
                   <line
@@ -93,6 +103,18 @@ export function Sidebar({ activeTour, onStartTour, enabledTypes, onToggleType, o
                 </svg>
                 {t.label}
               </label>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="families-section">
+        <h2>Familles d'acteurs</h2>
+        <ul className="families">
+          {atlas.groups.map((g) => (
+            <li key={g.id}>
+              <span className="swatch" style={{ borderColor: g.color, background: g.color + '26' }} />
+              {g.label}
             </li>
           ))}
         </ul>

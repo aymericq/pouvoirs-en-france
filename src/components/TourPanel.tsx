@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { entityById, groupById } from '../data/load'
 import type { Tour } from '../data/types'
+import { EntityIcon } from './EntityIcon'
 
 interface Props {
   tour: Tour
@@ -53,6 +54,7 @@ export function TourPanel({ tour, step, onStep, onClose, onSelectEntity }: Props
               const e = entityById.get(id)!
               return (
                 <button key={id} className="chip" style={{ borderColor: groupById.get(e.group)!.color }} onClick={() => onSelectEntity(id)}>
+                  <EntityIcon id={id} size={24} />
                   {e.label}
                 </button>
               )

@@ -1,6 +1,7 @@
 import { atlas, entityById, groupById, relationById, typeById, withUrl } from '../data/load'
 import type { Relation, Source } from '../data/types'
 import type { Selection } from '../App'
+import { EntityIcon } from './EntityIcon'
 
 interface Props {
   selection: Selection
@@ -42,6 +43,7 @@ function RelationList({
             <li key={r.id}>
               <button onClick={() => onSelect({ kind: 'relation', id: r.id })}>
                 <span className="type-bar" style={{ background: t.color }} />
+                <EntityIcon id={other.id} size={26} />
                 <span>
                   {direction === 'out' ? (
                     <>
@@ -71,10 +73,15 @@ export function DetailPanel({ selection, onSelect, onClose }: Props) {
     const inc = atlas.relations.filter((r) => r.to === e.id)
     body = (
       <>
-        <span className="chip" style={{ color: g.color, borderColor: g.color }}>
-          {g.label}
-        </span>
-        <h2>{e.label}</h2>
+        <div className="detail-head">
+          <EntityIcon id={e.id} size={72} className="lg" />
+          <div>
+            <span className="chip" style={{ color: g.color, borderColor: g.color }}>
+              {g.label}
+            </span>
+            <h2>{e.label}</h2>
+          </div>
+        </div>
         <p className="resume">{e.resume}</p>
         <p>{e.description}</p>
         {e.nomination && (
@@ -122,9 +129,15 @@ export function DetailPanel({ selection, onSelect, onClose }: Props) {
           {t.label}
         </span>
         <h2 className="rel-title">
-          <button className="link" onClick={() => onSelect({ kind: 'entity', id: from.id })}>{from.label}</button>
+          <span className="rel-end">
+            <EntityIcon id={from.id} size={34} />
+            <button className="link" onClick={() => onSelect({ kind: 'entity', id: from.id })}>{from.label}</button>
+          </span>
           <span className="rel-verb">{r.label}</span>
-          <button className="link" onClick={() => onSelect({ kind: 'entity', id: to.id })}>{to.label}</button>
+          <span className="rel-end">
+            <EntityIcon id={to.id} size={34} />
+            <button className="link" onClick={() => onSelect({ kind: 'entity', id: to.id })}>{to.label}</button>
+          </span>
         </h2>
         <p>{r.explication}</p>
         {r.source && (

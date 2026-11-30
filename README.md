@@ -33,6 +33,13 @@ Règles éditoriales :
 - **Expliquer le mécanisme**, pas juger : on décrit les leviers, leurs limites et des exemples factuels datés.
 - Après une modification, lancer `npm run validate` : le script vérifie les identifiants et les références croisées.
 
+## Illustrations
+
+Chaque acteur a une vignette dessinée à la main (SVG inline) dans [src/visuals/icons.ts](src/visuals/icons.ts), indexée par son
+`id` : l'urne transparente pour les électeurs, l'hémicycle pour l'Assemblée, le képi pour le préfet… Elles évoquent l'image
+commune de l'institution sans reproduire de logo officiel. Un acteur ajouté sans vignette s'affiche avec une vignette générique
+(et `npm run validate` le signale).
+
 ## Partager un lien
 
 L'état est dans l'URL : `#entite=prefet`, `#relation=gouvernement-49-3`, `#parcours=president-loi&etape=4`.

@@ -11,8 +11,9 @@
       texte: >-
         La Constitution ne donne pas l'initiative des lois au président. Elle appartient au Premier ministre et aux
         parlementaires. Le président passe par « son » gouvernement, qu'il nomme. Mais ce gouvernement ne lui obéit
-        vraiment que si une majorité de députés le soutient. En cohabitation (1986, 1993, 1997), c'est le Premier
-        ministre qui gouvernait.
+        vraiment que si une majorité de députés le soutient. Dans ce cas, le président peut même se séparer du Premier
+        ministre à tout moment : celui-ci démissionne quand on le lui demande. En cohabitation (1986, 1993, 1997), ce
+        levier disparaît, et c'est le Premier ministre qui gouverne.
       entites: [president, premier-ministre, gouvernement]
       relations: [president-nomme-pm, president-preside-conseil, pm-dirige-gouvernement]
 
@@ -56,7 +57,8 @@
         Une fois la loi votée, 60 députés ou 60 sénateurs (l'opposition, en pratique) peuvent saisir le Conseil
         constitutionnel avant la promulgation. Il peut censurer des articles, voire la loi entière. Des années plus tard,
         n'importe quel justiciable peut encore contester la loi par une QPC. Ses 9 membres sont nommés par trois autorités
-        différentes, et pour 9 ans : un président n'en nomme que 3 sur un quinquennat.
+        différentes, pour 9 ans, et un tiers est renouvelé tous les 3 ans : un président n'en nomme qu'un ou deux par
+        quinquennat.
       entites: [conseil-constitutionnel, assemblee-nationale, senat, president]
       relations: [cc-censure-lois, president-nomme-cc, an-nomme-cc, senat-nomme-cc]
 
@@ -124,7 +126,8 @@
 
     - titre: Il choisit ce qu'il contrôle
       texte: >-
-        Le préfet reçoit des millions d'actes des collectivités chaque année et ne peut pas tout examiner. Il cible ses
+        Les préfectures reçoivent plus de 7 millions d'actes des collectivités chaque année, et seule une petite partie
+        est réellement contrôlée. Il cible ses
         contrôles et décide quels actes il conteste devant le tribunal. Fermer les yeux sur une délibération ou la déférer
         au juge, c'est aussi un choix.
       entites: [prefet, commune, tribunaux-administratifs]
@@ -176,7 +179,7 @@
 
     - titre: Les exonérations qui creusent le « trou »
       texte: >-
-        Pour soutenir l'emploi, l'État exonère les entreprises de dizaines de milliards de cotisations par an. Quand il ne
+        Pour soutenir l'emploi, l'État exonère les entreprises de près de 80 milliards d'euros de cotisations par an. Quand il ne
         compense pas intégralement ces pertes, le déficit de la Sécu se creuse, puis sert à justifier des économies sur les
         prestations. Les syndicats surveillent donc cette ligne de très près.
       entites: [gouvernement, securite-sociale, entreprises]
@@ -194,7 +197,8 @@
     - titre: "L'assurance chômage : cogérée, mais sous tutelle"
       texte: >-
         Syndicats et patronat gèrent l'Unédic, mais depuis 2018 dans un cadre fixé par l'État, qui peut imposer ses règles par
-        décret, comme en 2019 et 2023. L'État a aussi augmenté la part des recettes de l'Unédic qui finance France Travail.
+        décret, comme en 2019 et 2023. Depuis 2023, l'État prélève aussi plusieurs milliards d'euros par an sur les recettes
+        de l'Unédic pour financer France Travail et France Compétences.
         Pour les syndicats, l'État décide à leur place puis prend l'argent des cotisants.
       entites: [syndicats, patronat, unedic, gouvernement, france-travail]
       relations: [syndicats-cogere-unedic, patronat-cogere-unedic, gouvernement-cadre-unedic, unedic-finance-france-travail]
@@ -202,14 +206,14 @@
     - titre: "Les retraites complémentaires : le dernier bastion"
       texte: >-
         L'Agirc-Arrco est entièrement pilotée par syndicats et patronat, qui ont accumulé des réserves importantes. Quand le
-        gouvernement a envisagé en 2023 d'y puiser pour financer d'autres dépenses, syndicats et patronat ont fait front commun
-        contre lui. C'est l'un des rares sujets où ils sont aussi unanimes.
+        gouvernement a voulu en 2023 qu'elle finance une partie de la revalorisation des petites pensions, syndicats et
+        patronat ont fait front commun contre lui, et il a reculé. C'est l'un des rares sujets où ils sont aussi unanimes.
       entites: [agirc-arrco, syndicats, patronat, gouvernement]
       relations: [syndicats-cogere-agirc, patronat-cogere-agirc, gouvernement-agirc]
 
     - titre: "Les fonctionnaires : le point d'indice"
       texte: >-
-        Pour 5,7 millions d'agents publics, le salaire dépend d'une valeur fixée unilatéralement par le gouvernement. Geler le
+        Pour 5,8 millions d'agents publics, le salaire dépend d'une valeur fixée unilatéralement par le gouvernement. Geler le
         point d'indice ou supprimer des postes, ce sont des économies budgétaires, et pour les syndicats de la fonction
         publique, des pertes de pouvoir d'achat pour leurs électeurs aux élections professionnelles.
       entites: [gouvernement, agents-publics, syndicats]

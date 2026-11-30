@@ -64,8 +64,8 @@
   type: elit
   label: élisent les sénateurs (grands électeurs)
   explication: >-
-    Le Sénat est élu au suffrage indirect par environ 162 000 grands électeurs. Plus de 95 % sont des délégués des conseils
-    municipaux. Les sénateurs ont donc tout intérêt à défendre les communes et les élus locaux, ce qui explique en
+    Le Sénat est élu au suffrage indirect par environ 162 000 grands électeurs, dont environ 95 % sont des délégués des
+    conseils municipaux. Les sénateurs ont donc tout intérêt à défendre les communes et les élus locaux, ce qui explique en
     partie leurs positions sur les dotations, l'urbanisme ou la décentralisation.
   source: { label: "Constitution, art. 24 ; Code électoral, art. L280" }
 
@@ -123,12 +123,17 @@
   from: president
   to: premier-ministre
   type: nomme
-  label: nomme
+  label: nomme (et peut le congédier)
   explication: >-
-    Le président choisit librement le Premier ministre. Il ne peut juridiquement mettre fin à ses fonctions que si le
+    Le président choisit librement le Premier ministre. Juridiquement, il ne peut mettre fin à ses fonctions que si le
     Premier ministre présente la démission du gouvernement. En pratique, hors cohabitation, le Premier ministre démissionne
-    quand le président le lui demande. Mais un Premier ministre doit pouvoir survivre à une motion de censure : sans
-    majorité, le président doit composer.
+    quand le président le lui demande, ce qui équivaut à une révocation. Le cas le plus parlant est celui de Chaban-Delmas :
+    en mai 1972, l'Assemblée lui vote la confiance, et Pompidou obtient sa démission début juillet. Selon des témoignages
+    rapportés, certains présidents auraient même exigé une lettre de démission non datée dès la nomination, mais cette
+    pratique n'est pas documentée de façon systématique. Le Premier ministre sert ainsi de « fusible » au président. Ce
+    levier disparaît en cohabitation, car le Premier ministre tient sa légitimité de l'Assemblée. Il s'affaiblit aussi
+    quand le président n'a pas de majorité, puisque tout nouveau Premier ministre doit pouvoir survivre à une motion de
+    censure.
   source: { label: "Constitution, art. 8" }
 
 - id: president-nomme-gouvernement
@@ -136,7 +141,7 @@
   to: gouvernement
   type: nomme
   label: nomme les ministres (sur proposition du PM)
-  explication: "Les ministres sont nommés par le président sur proposition du Premier ministre. En cohabitation, le président a peu de marge sur leur choix, sauf, par tradition, pour la Défense et les Affaires étrangères."
+  explication: "Les ministres sont nommés par le président sur proposition du Premier ministre. En cohabitation, le président a peu de marge sur leur choix. Par tradition, il garde un droit de regard sur la Défense et les Affaires étrangères."
   source: { label: "Constitution, art. 8" }
 
 - id: president-preside-conseil
@@ -185,7 +190,10 @@
   to: conseil-constitutionnel
   type: nomme
   label: nomme 3 membres, dont le président
-  explication: "Le président de la République nomme 3 des 9 membres du Conseil constitutionnel, ainsi que son président, qui a voix prépondérante en cas de partage."
+  explication: >-
+    Le Conseil est renouvelé par tiers tous les 3 ans, et à chaque fois le président de la République nomme un membre.
+    Il nomme aussi le président du Conseil, qui a voix prépondérante en cas de partage. Ces nominations sont soumises
+    au veto des commissions des lois (art. 13) : en 2025, celle de Richard Ferrand n'est passée qu'à une voix près.
   source: { label: "Constitution, art. 56" }
 
 - id: an-nomme-cc
@@ -250,7 +258,9 @@
   explication: >-
     Pour une cinquantaine d'emplois (dirigeants des autorités indépendantes, Banque de France, grandes entreprises publiques…),
     les commissions des deux assemblées auditionnent le candidat. Elles peuvent bloquer la nomination si les votes négatifs
-    atteignent les 3/5 des suffrages exprimés. Ce seuil est très élevé et rarement atteint.
+    atteignent les 3/5 des suffrages exprimés. Ce seuil est très élevé : il n'a été atteint qu'une fois depuis 2008, en
+    2023, contre la nomination de Boris Ravignon à la tête de l'Ademe. En 2025, la nomination de Richard Ferrand à la
+    présidence du Conseil constitutionnel n'est passée qu'à une voix près.
   source: { label: "Constitution, art. 13 al. 5" }
 
 - id: president-europe
@@ -558,7 +568,9 @@
   explication: >-
     Chaque automne, le gouvernement dépose deux textes : le projet de loi de finances (budget de l'État) et le projet de
     loi de financement de la Sécurité sociale. Le Parlement a 70 jours pour le premier et 50 pour le second. Au-delà, le
-    gouvernement peut les mettre en œuvre par ordonnance. En pratique, ils sont souvent adoptés par 49.3.
+    gouvernement peut les mettre en œuvre par ordonnance. En pratique, ils sont souvent adoptés par 49.3. Faute d'accord
+    à temps, le budget 2026 a nécessité une « loi spéciale » fin 2025, puis il a été adopté début février 2026 après
+    plusieurs 49.3.
   source: { label: "Constitution, art. 47 et 47-1" }
 
 - id: an-vote-lfss
@@ -637,8 +649,8 @@
   label: "contrôle la légalité des actes (déféré)"
   explication: >-
     Depuis la décentralisation de 1982, le préfet ne peut plus annuler lui-même un acte d'une collectivité. Il doit saisir
-    le tribunal administratif (le « déféré préfectoral »). Il reçoit des millions d'actes chaque année et ne peut en
-    examiner qu'une partie : c'est lui qui choisit quels actes il examine en priorité et lesquels il conteste. Ce choix
+    le tribunal administratif (le « déféré préfectoral »). Les préfectures reçoivent plus de 7 millions d'actes par an
+    et n'en contrôlent effectivement qu'une petite partie, environ 1,2 million en 2021 : c'est lui qui choisit quels actes il examine en priorité et lesquels il conteste. Ce choix
     lui donne une marge d'appréciation importante.
   source: { label: "Constitution, art. 72 ; loi du 2 mars 1982" }
 
@@ -650,9 +662,10 @@
   explication: >-
     Pour rénover une école, une salle des fêtes ou une voirie, une commune sollicite la dotation d'équipement des
     territoires ruraux (DETR), la dotation de soutien à l'investissement local (DSIL) ou le fonds vert. Une commission
-    d'élus fixe les priorités de la DETR et est consultée sur les plus gros projets, mais c'est le préfet qui décide.
+    d'élus fixe les priorités de la DETR et donne un avis sur les projets subventionnés à plus de 100 000 €, mais c'est
+    le préfet qui décide.
     Les maires ont donc tout intérêt à entretenir de bonnes relations avec lui.
-  source: { label: "Code général des collectivités territoriales, art. L2334-32 et suivants" }
+  source: { label: "Code général des collectivités territoriales, art. L2334-32 à L2334-42" }
 
 - id: prefet-subventions-associations
   from: prefet
@@ -663,8 +676,9 @@
     Les services de l'État dans le département subventionnent des associations (politique de la ville, prévention de la
     délinquance, intégration…). Depuis 2021, toute association subventionnée signe un contrat d'engagement républicain.
     Si l'administration estime qu'il a été violé, elle peut retirer la subvention et exiger le remboursement. Des préfets
-    l'ont appliqué à des associations environnementales ou militantes, et certaines de ces décisions ont été contestées
-    devant le juge.
+    l'ont invoqué contre des associations militantes. En 2022, le préfet de la Vienne a ainsi demandé le retrait des
+    subventions municipales d'Alternatiba Poitiers, à cause d'un atelier de désobéissance civile. Le tribunal
+    administratif a rejeté sa demande en novembre 2023.
   source: { label: "Loi n° 2021-1109 du 24 août 2021, art. 12" }
 
 - id: prefet-ordre-public
@@ -728,8 +742,10 @@
   label: peut dissoudre par décret
   explication: >-
     Le gouvernement peut dissoudre par décret en Conseil des ministres une association ou un groupement de fait dans des
-    cas prévus par la loi : appel à la violence, discrimination, terrorisme… Les dissolutions ont fortement augmenté
-    depuis 2020, et plusieurs ont été annulées par le Conseil d'État.
+    cas prévus par la loi : appel à la violence, discrimination, terrorisme… Plus d'une trentaine d'associations ou
+    groupements ont été dissous entre 2017 et 2023, un record sous la Ve République. Le Conseil d'État contrôle ces
+    décisions : en novembre 2023, il a annulé la dissolution des Soulèvements de la Terre tout en validant trois autres
+    dissolutions.
   source: { label: "Code de la sécurité intérieure, art. L212-1" }
 
 # ─── Protection sociale & paritarisme ────────────────────────────────────
@@ -756,7 +772,7 @@
   to: unedic
   type: finance
   label: versent les contributions chômage
-  explication: "Depuis 2019, l'assurance chômage n'est plus financée par des cotisations salariales mais par des contributions patronales et une part de CSG affectée par l'État."
+  explication: "Depuis octobre 2018, l'assurance chômage n'est plus financée par des cotisations salariales mais par des contributions patronales et une part de CSG affectée par l'État."
 
 - id: exonerations-non-compensees
   from: gouvernement
@@ -764,10 +780,12 @@
   type: impose
   label: décide des exonérations de cotisations
   explication: >-
-    Pour soutenir l'emploi, l'État a multiplié les allègements de cotisations patronales, qui représentent plusieurs
-    dizaines de milliards d'euros par an. En principe, il doit compenser la perte pour la Sécu (loi Veil de 1994). Mais
-    la loi de financement peut y déroger, et certaines exonérations ne sont pas compensées : elles creusent alors le
-    déficit de la Sécu, qui sert ensuite à justifier des économies.
+    Pour soutenir l'emploi, l'État a multiplié les allègements de cotisations patronales : 77 milliards d'euros en 2024
+    pour les seuls allègements généraux, quatre fois plus qu'en 2014 (Cour des comptes). En principe, l'État doit
+    compenser la perte pour la Sécu (loi Veil de 1994). Mais la loi de financement peut y déroger, et la compensation,
+    versée sous forme d'une fraction de TVA, progresse moins vite que les allègements. Selon la Cour des comptes, le
+    manque à gagner cumulé atteint environ 18 milliards d'euros depuis 2019. Ce déficit sert ensuite à justifier des
+    économies.
   source: { label: "Code de la sécurité sociale, art. L131-7" }
 
 - id: secu-ars
@@ -833,9 +851,10 @@
   type: finance
   label: finance une part du budget
   explication: >-
-    Une part des recettes de l'Unédic, fixée par l'État, finance le fonctionnement de France Travail. L'État a relevé
-    cette contribution à partir de 2024. Les syndicats et le patronat y voient une ponction sur l'argent des cotisants
-    au profit du budget de l'État.
+    11 % des recettes de l'Unédic financent le fonctionnement de France Travail. En plus, depuis 2023, l'État prélève
+    chaque année plusieurs milliards d'euros sur les recettes de l'assurance chômage pour financer France Travail et
+    France Compétences : 2 Md€ en 2023, 2,6 Md€ en 2024, 3,35 Md€ en 2025. Les syndicats et le patronat y voient une
+    ponction sur l'argent des cotisants au profit du budget de l'État.
   source: { label: "Code du travail, art. L5422-24" }
 
 - id: travail-tutelle-france-travail
@@ -852,8 +871,10 @@
   label: "pèse sur son équilibre, sans le piloter"
   explication: >-
     L'État ne fixe pas les règles de l'Agirc-Arrco, mais ses réformes (l'âge légal de départ notamment) modifient ses comptes.
-    À l'automne 2023, le gouvernement a envisagé de mettre ses excédents à contribution pour financer le minimum de pension,
-    ce que syndicats et patronat ont unanimement refusé.
+    À l'automne 2023, le gouvernement a voulu que l'Agirc-Arrco contribue au financement de la revalorisation des petites
+    pensions prévue par la réforme des retraites. Syndicats et patronat ont unanimement refusé, en y voyant une atteinte
+    au paritarisme, et le gouvernement a renoncé « à ce stade ». Le Sénat a ensuite supprimé cette possibilité du budget
+    de la Sécu.
 
 - id: concertation-syndicats
   from: gouvernement
