@@ -232,3 +232,104 @@
     financent et interlocuteurs obligés, mais pas décisionnaires, des réformes. Ils réagissent fort à des lignes budgétaires
     techniques parce que ces lignes déplacent de l'argent qu'ils considèrent comme celui des salariés, souvent sans qu'ils
     puissent l'empêcher par les voies institutionnelles.
+
+- id: lolf
+  question: Qu'est-ce que la LOLF ?
+  intro: >-
+    La LOLF, la loi organique relative aux lois de finances, est la « constitution financière » de l'État. Elle fixe la
+    manière dont le budget est préparé, voté, dépensé et contrôlé. Peu de gens la connaissent, mais elle détermine qui
+    décide vraiment de l'argent public, et ce que le Parlement peut, ou non, y changer.
+  etapes:
+    - titre: Une loi au-dessus des lois de finances
+      texte: >-
+        Adoptée le 1er août 2001, la LOLF a remplacé une ordonnance de 1959. Elle est née d'une initiative parlementaire
+        rare et transpartisane, portée par Didier Migaud (PS) à l'Assemblée et Alain Lambert (centre droit) au Sénat. Elle
+        s'applique pleinement depuis le budget 2006 et a été réformée en 2021. C'est une loi organique : chaque loi de
+        finances doit la respecter, et le Conseil constitutionnel le vérifie.
+      entites: [assemblee-nationale, senat, gouvernement, conseil-constitutionnel]
+      relations: [gouvernement-budgets, cc-censure-lois]
+
+    - titre: Voter des politiques, pas des lignes comptables
+      texte: >-
+        Avant la LOLF, on votait surtout des catégories de dépenses (personnel, fonctionnement…), et l'essentiel des crédits
+        était reconduit d'une année sur l'autre presque sans discussion. Désormais, le budget est découpé en plus de trente
+        missions (Défense, Enseignement scolaire, Travail et emploi…) et environ 140 programmes. Chaque euro doit être
+        justifié. C'est ce découpage qui permet de savoir, et de débattre, combien la France consacre à chaque politique.
+      entites: [assemblee-nationale, senat, gouvernement]
+      relations: [an-vote-credits]
+
+    - titre: Seul le gouvernement écrit le budget
+      texte: >-
+        Une loi de finances ne peut être qu'un projet du gouvernement : un député ne peut pas déposer son propre budget.
+        Au Parlement, l'article 40 de la Constitution interdit aux amendements des parlementaires de créer ou d'augmenter
+        une dépense, et de réduire une recette sans la compenser par une autre. Cette règle date de 1958. Sous la
+        IVe République, les surenchères de dépenses au Parlement déséquilibraient les budgets et faisaient tomber les
+        gouvernements. On a donc confié la responsabilité de l'équilibre à celui qui doit l'assumer : le gouvernement.
+      entites: [gouvernement, assemblee-nationale, senat]
+      relations: [gouvernement-budgets, gouvernement-propose-loi]
+
+    - titre: Ce que les parlementaires peuvent quand même changer
+      texte: >-
+        La LOLF leur ouvre une petite porte : au sein d'une même mission, ils peuvent déplacer de l'argent d'un programme
+        à un autre, par exemple de l'administration vers les hôpitaux. Ils ne peuvent pas augmenter le total de la mission
+        ni prendre de l'argent à une autre. Pour baisser un impôt, ils doivent le « gager » en augmentant une autre
+        recette, souvent les taxes sur le tabac, et le gouvernement peut ensuite lever ce gage s'il soutient la mesure.
+        Leur principale arme reste politique : sans majorité, le gouvernement doit acheter leurs voix en proposant
+        lui-même les dépenses qu'ils réclament.
+      entites: [assemblee-nationale, senat, gouvernement]
+      relations: [an-vote-credits, an-censure-gouvernement]
+
+    - titre: Alors pourquoi la dette augmente-t-elle ?
+      texte: >-
+        Parce que le déficit est dans le budget que le gouvernement propose, et que le Parlement vote. Chaque loi de
+        finances fixe des dépenses supérieures aux recettes, puis autorise l'État à emprunter la différence (c'est
+        l'« article d'équilibre »). Le dernier budget de l'État voté en équilibre date de 1974. L'article 40 empêche les
+        parlementaires d'aggraver le déficit, mais rien n'oblige le gouvernement à le réduire. À cela s'ajoutent les
+        déficits de la Sécurité sociale, la chute des recettes en période de crise et des intérêts de la dette en hausse.
+        Les seuls garde-fous sont les règles européennes, peu contraignantes en pratique, et le coût d'emprunt sur les
+        marchés.
+      entites: [gouvernement, assemblee-nationale, securite-sociale, ue, bce]
+      relations: [gouvernement-budgets, an-vote-credits, ue-regles-budgetaires, bce-interdit-financement]
+
+    - titre: Des objectifs et des résultats mesurés
+      texte: >-
+        Chaque programme a un responsable, souvent un directeur d'administration centrale, et des objectifs assortis
+        d'indicateurs : délai de traitement d'un dossier, taux de réussite, coût d'une opération… Ils figurent dans les
+        « projets annuels de performances » joints au budget, puis dans des rapports qui comparent les résultats aux
+        objectifs. L'idée est de juger une politique à ses effets, et pas seulement à son montant.
+      entites: [gouvernement, bercy, direction-budget]
+      relations: [db-arbitrages]
+
+    - titre: "Les salaires sous surveillance : la « fongibilité asymétrique »"
+      texte: >-
+        À l'intérieur d'un programme, un gestionnaire peut réaffecter ses crédits d'un usage à un autre. Il y a une
+        exception : il peut utiliser des crédits de personnel pour autre chose, mais jamais l'inverse. Chaque ministère a
+        aussi un plafond d'emplois voté par le Parlement. Ces règles visent à empêcher la masse salariale de gonfler, et
+        expliquent en partie pourquoi les effectifs de la fonction publique sont un sujet si tendu à chaque budget.
+      entites: [gouvernement, agents-publics, direction-budget]
+      relations: [etat-point-indice]
+
+    - titre: En cours d'année, Bercy garde la main
+      texte: >-
+        Le budget voté est un plafond, pas une obligation de dépenser. Bercy met une partie des crédits en réserve dès
+        janvier, et le gouvernement peut en annuler par décret, dans la limite de 1,5 % des crédits ouverts. En février
+        2024, 10 milliards d'euros ont ainsi été supprimés sans nouveau vote. Quand aucun budget n'est voté à temps, comme
+        pour 2025 et 2026, une « loi spéciale » et des décrets permettent de reconduire les seuls « services votés » :
+        l'État continue de fonctionner, mais sans mesure nouvelle.
+      entites: [bercy, direction-budget, gouvernement, assemblee-nationale]
+      relations: [bercy-regulation, bercy-dirige-db]
+
+    - titre: Le contrôle après coup
+      texte: >-
+        Chaque printemps, le gouvernement présente une loi qui constate les résultats de l'année écoulée et approuve les
+        comptes. Elle s'appelait « loi de règlement » jusqu'à la réforme de 2021. La Cour des comptes certifie les comptes de
+        l'État et analyse l'exécution de chaque mission, et les commissions des finances s'en servent pour contrôler et
+        évaluer l'usage de l'argent voté.
+      entites: [cour-des-comptes, assemblee-nationale, gouvernement]
+      relations: [cdc-assiste-parlement, cdc-controle-gouvernement, an-controle-gouvernement]
+  conclusion: >-
+    La LOLF a rendu le budget plus lisible et plus évaluable : on vote des politiques publiques, avec des objectifs, et
+    plus seulement des montants. Elle a donné au Parlement un peu plus de prise, mais le gouvernement garde la main sur
+    les totaux, l'exécution et les coupes en cours d'année. Pour un citoyen, c'est une clé de lecture : quand on parle de
+    « budget de l'Éducation » ou d'« économies sur l'écologie », il s'agit de missions et de programmes LOLF, dont les
+    documents sont publics.

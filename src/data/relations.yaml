@@ -281,8 +281,10 @@
   explication: >-
     L'essentiel des lois adoptées sont des projets du gouvernement, et non des propositions de parlementaires.
     Le gouvernement fixe l'ordre du jour deux semaines sur quatre, peut imposer un vote unique sur un texte (art. 44.3)
-    et est le seul à pouvoir proposer des dépenses nouvelles. Les amendements parlementaires qui créent une charge ou
-    réduisent une recette sont irrecevables (art. 40).
+    et est le seul à pouvoir proposer des dépenses nouvelles. Les amendements parlementaires qui créent une charge, ou qui
+    réduisent une recette sans la compenser, sont irrecevables (art. 40). Cette règle, voulue en 1958 en réaction aux
+    surenchères budgétaires de la IVe République, fait du gouvernement le seul responsable de l'équilibre des comptes.
+    Ce n'est pas une règle d'équilibre : le gouvernement peut proposer, et le Parlement voter, un budget en déficit.
   source: { label: "Constitution, art. 39, 40, 44, 48" }
 
 - id: gouvernement-consulte-ce
@@ -992,3 +994,31 @@
   type: controle
   label: contrôle l'usage des données
   explication: "La CNIL contrôle le respect du RGPD par les entreprises et les administrations et peut infliger des amendes allant jusqu'à 4 % du chiffre d'affaires mondial."
+
+# ─── LOLF ────────────────────────────────────────────────────────────────
+
+- id: an-vote-credits
+  from: assemblee-nationale
+  to: gouvernement
+  type: finance
+  label: vote les crédits, mission par mission
+  explication: >-
+    Depuis la LOLF, le Parlement vote les dépenses de l'État par grandes politiques publiques (les « missions » : Défense,
+    Enseignement scolaire, Travail et emploi…), chacune découpée en programmes. Il y a plus de trente missions et environ
+    140 programmes. Chaque euro doit être justifié, alors qu'avant 2006 la majeure partie des crédits était reconduite
+    d'une année sur l'autre presque sans débat. Les parlementaires peuvent déplacer des crédits d'un programme à l'autre
+    au sein d'une même mission, mais pas augmenter le total de la mission (art. 40 de la Constitution).
+  source: { label: "LOLF (loi organique n° 2001-692 du 1er août 2001), art. 7 et 47" }
+
+- id: bercy-regulation
+  from: bercy
+  to: gouvernement
+  type: impose
+  label: gèle et annule des crédits en cours d'année
+  explication: >-
+    Le budget voté n'est qu'un plafond. Dès janvier, Bercy « met en réserve » une partie des crédits de chaque ministère.
+    En cours d'année, le gouvernement peut aussi annuler des crédits par simple décret, sans repasser devant le
+    Parlement, dans la limite de 1,5 % des crédits ouverts. En février 2024, un décret a ainsi annulé 10 milliards
+    d'euros, notamment sur l'écologie, quelques semaines après le vote du budget. Des sénateurs l'ont contesté ; le
+    Conseil d'État a rejeté leur recours en janvier 2025.
+  source: { label: "LOLF, art. 14 ; décret n° 2024-124 du 21 février 2024", url: "https://www.legifrance.gouv.fr/jorf/id/JORFSCTA000049180275" }
