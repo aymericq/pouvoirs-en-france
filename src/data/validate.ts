@@ -42,5 +42,16 @@ export function validateAtlas(atlas: Atlas): string[] {
     })
   }
 
+  const catIds = uniqueIds('Catégorie du calendrier', atlas.calendar.categories)
+  uniqueIds('Moment du calendrier', atlas.calendar.moments)
+  for (const m of atlas.calendar.moments) {
+    const where = `Calendrier, moment « ${m.id} »`
+    if (!catIds.has(m.categorie)) errors.push(`${where} : catégorie inconnue « ${m.categorie} »`)
+    if (!(m.mois >= 1 && m.mois <= 12)) errors.push(`${where} : mois invalide « ${m.mois} »`)
+    if (!m.quand || !m.titre || !m.texte) errors.push(`${where} : quand, titre et texte sont obligatoires`)
+    for (const id of m.entites) if (!entityIds.has(id)) errors.push(`${where} : entité inconnue « ${id} »`)
+    for (const id of m.relations ?? []) if (!relationIds.has(id)) errors.push(`${where} : relation inconnue « ${id} »`)
+  }
+
   return errors
 }

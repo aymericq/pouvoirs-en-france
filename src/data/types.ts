@@ -64,10 +64,43 @@ export interface Tour {
   conclusion: string
 }
 
+export interface CalendarCategory {
+  id: string
+  label: string
+  color: string
+}
+
+export interface CalendarMoment {
+  id: string
+  /** Mois de référence (1-12), qui place le moment sur la frise */
+  mois: number
+  /** Libellé de date affiché, ex. « Au plus tard le 1er mardi d'octobre » */
+  quand: string
+  titre: string
+  categorie: string
+  texte: string
+  entites: string[]
+  relations?: string[]
+  source?: Source
+}
+
+export interface Echeance {
+  quand: string
+  titre: string
+  note?: string
+}
+
+export interface Calendar {
+  categories: CalendarCategory[]
+  moments: CalendarMoment[]
+  echeances: Echeance[]
+}
+
 export interface Atlas {
   groups: Group[]
   relationTypes: RelationType[]
   entities: Entity[]
   relations: Relation[]
   tours: Tour[]
+  calendar: Calendar
 }

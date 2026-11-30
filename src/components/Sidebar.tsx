@@ -6,6 +6,8 @@ import { EntityIcon } from './EntityIcon'
 interface Props {
   activeTour: string | null
   onStartTour: (id: string) => void
+  calendarActive: boolean
+  onStartCalendar: () => void
   enabledTypes: Set<string>
   onToggleType: (id: string) => void
   onSetAllTypes: (on: boolean) => void
@@ -14,7 +16,7 @@ interface Props {
 
 const normalize = (s: string) => s.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase()
 
-export function Sidebar({ activeTour, onStartTour, enabledTypes, onToggleType, onSetAllTypes, onSelectEntity }: Props) {
+export function Sidebar({ activeTour, onStartTour, calendarActive, onStartCalendar, enabledTypes, onToggleType, onSetAllTypes, onSelectEntity }: Props) {
   const [query, setQuery] = useState('')
   const results = useMemo(() => {
     const q = normalize(query.trim())
@@ -46,6 +48,15 @@ export function Sidebar({ activeTour, onStartTour, enabledTypes, onToggleType, o
             </li>
           ))}
         </ul>
+        <button className={`tour-btn cal-btn ${calendarActive ? 'active' : ''}`} onClick={onStartCalendar}>
+          <svg className="tour-n" viewBox="0 0 24 24" width="22" height="22" aria-hidden>
+            <rect x="3.5" y="5" width="17" height="15" rx="2" fill="none" stroke="currentColor" strokeWidth="1.6" />
+            <path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+            <circle cx="9" cy="14.5" r="1.3" fill="currentColor" />
+            <circle cx="15" cy="14.5" r="1.3" fill="currentColor" />
+          </svg>
+          <span>L'année politique : les moments clés</span>
+        </button>
       </section>
 
       <section>

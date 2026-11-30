@@ -4,13 +4,17 @@ import { Graph, type Highlight } from './components/Graph'
 import { Sidebar } from './components/Sidebar'
 import { DetailPanel } from './components/DetailPanel'
 import { TourPanel } from './components/TourPanel'
+import { CalendarPanel } from './components/CalendarPanel'
 
 export type Selection = { kind: 'entity' | 'relation'; id: string }
 export type TourState = { id: string; step: number } // step = -1 : intro ; step = etapes.length : conclusion
 
-// ─── État ↔ URL (#entite=prefet, #relation=…, #parcours=president-loi&etape=3) : liens partageables ───
+// ─── État ↔ URL (#entite=prefet, #relation=…, #parcours=president-loi&etape=3, #calendrier=depot-budgets) ───
 
-function readHash(): { selection: Selection | null; tour: TourState | null } {
+/** Index du moment affiché dans le calendrier : -1 = introduction, null = calendrier fermé */
+type CalendarState = number | null
+
+function readHash(): { selection: Selection | null; tour: TourState | null; calendar: CalendarState } {
   const p = new URLSearchParams(location.hash.slice(1))
   const tourId = p.get('parcours')
   const tour = tourId && tourById.has(tourId) ? { id: tourId, step: Number(p.get('etape') ?? 0) - 1 } : null
@@ -20,11 +24,15 @@ function readHash(): { selection: Selection | null; tour: TourState | null } {
     ent && entityById.has(ent) ? { kind: 'entity' as const, id: ent }
     : rel && relationById.has(rel) ? { kind: 'relation' as const, id: rel }
     : null
-  return { selection, tour }
+  const cal = p.get('calendrier')
+  const calIndex = cal ? atlas.calendar.moments.findIndex((m) => m.id === cal) : -1
+  const calendar = cal === null ? null : calIndex
+  return { selection, tour: calendar === null ? tour : null, calendar }
 }
 
-function writeHash(selection: Selection | null, tour: TourState | null) {
+function writeHash(selection: Selection | null, tour: TourState | null, calendar: CalendarState) {
   const p = new URLSearchParams()
+  if (calendar !== null) p.set('calendrier', atlas.calendar.moments[calendar]?.id ?? 'intro')
   if (tour) {
     p.set('parcours', tour.id)
     p.set('etape', String(tour.step + 1))
@@ -38,16 +46,33 @@ export default function App() {
   const initial = useMemo(readHash, [])
   const [selection, setSelection] = useState<Selection | null>(initial.selection)
   const [tour, setTour] = useState<TourState | null>(initial.tour)
+  const [calendar, setCalendar] = useState<CalendarState>(initial.calendar)
   const [enabledTypes, setEnabledTypes] = useState(() => new Set(atlas.relationTypes.map((t) => t.id)))
 
-  useEffect(() => writeHash(selection, tour), [selection, tour])
+  useEffect(() => writeHash(selection, tour, calendar), [selection, tour, calendar])
 
   const startTour = useCallback((id: string) => {
     setSelection(null)
+    setCalendar(null)
     setTour({ id, step: -1 })
   }, [])
 
+  const startCalendar = useCallback(() => {
+    setSelection(null)
+    setTour(null)
+    setCalendar(-1)
+  }, [])
+
   const highlight = useMemo<Highlight | null>(() => {
+    if (calendar !== null) {
+      const moment = atlas.calendar.moments[calendar]
+      if (!moment) return null // introduction : toute la carte
+      const nodes = new Set(moment.entites)
+      const edges = new Set(
+        moment.relations ?? atlas.relations.filter((r) => nodes.has(r.from) && nodes.has(r.to)).map((r) => r.id),
+      )
+      return { nodes, edges }
+    }
     if (tour) {
       const t = tourById.get(tour.id)!
       const step = t.etapes[tour.step]
@@ -81,13 +106,15 @@ export default function App() {
       return { nodes: new Set([r.from, r.to]), edges: new Set([r.id]) }
     }
     return null
-  }, [tour, selection, enabledTypes])
+  }, [calendar, tour, selection, enabledTypes])
 
   return (
     <div className={`app ${selection ? 'has-detail' : ''}`}>
       <Sidebar
         activeTour={tour?.id ?? null}
         onStartTour={startTour}
+        calendarActive={calendar !== null}
+        onStartCalendar={startCalendar}
         enabledTypes={enabledTypes}
         onToggleType={(id) =>
           setEnabledTypes((prev) => {
@@ -100,6 +127,7 @@ export default function App() {
         onSetAllTypes={(on) => setEnabledTypes(new Set(on ? atlas.relationTypes.map((t) => t.id) : []))}
         onSelectEntity={(id) => {
           setTour(null)
+          setCalendar(null)
           setSelection({ kind: 'entity', id })
         }}
       />
@@ -111,6 +139,14 @@ export default function App() {
             step={tour.step}
             onStep={(step) => setTour({ ...tour, step })}
             onClose={() => setTour(null)}
+            onSelectEntity={(id) => setSelection({ kind: 'entity', id })}
+          />
+        )}
+        {calendar !== null && (
+          <CalendarPanel
+            index={calendar}
+            onIndex={setCalendar}
+            onClose={() => setCalendar(null)}
             onSelectEntity={(id) => setSelection({ kind: 'entity', id })}
           />
         )}

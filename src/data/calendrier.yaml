@@ -1,0 +1,279 @@
+# L'année politique : les moments clés qui reviennent chaque année.
+# Chaque moment : id, mois (1-12), quand (libellé affiché), titre, categorie, texte,
+#                 entites (à mettre en évidence), relations (optionnel), source (optionnel).
+# Les moments sont affichés dans l'ordre du fichier.
+
+categories:
+  - { id: budget, label: "Budget", color: "#2e8a4a" }
+  - { id: parlement, label: "Parlement", color: "#2a9d8f" }
+  - { id: europe, label: "Europe", color: "#1f5fa8" }
+  - { id: controle, label: "Contrôle", color: "#6c4ab6" }
+  - { id: social, label: "Social", color: "#c9a227" }
+  - { id: politique, label: "Vie politique", color: "#d1495b" }
+  - { id: elections, label: "Élections", color: "#5b8def" }
+
+moments:
+  - id: budget-en-vigueur
+    mois: 1
+    quand: 1er janvier
+    titre: Le budget entre en vigueur
+    categorie: budget
+    texte: >-
+      Le budget de l'État et celui de la Sécurité sociale s'appliquent. C'est aussi le jour de la revalorisation du SMIC et
+      des pensions de retraite de base. Quand aucun budget n'a été voté à temps, comme pour 2025 et 2026, une « loi
+      spéciale » autorise l'État à lever l'impôt et à emprunter, et des décrets reconduisent les seuls « services votés » :
+      l'État fonctionne, mais sans mesure nouvelle.
+    entites: [gouvernement, assemblee-nationale, securite-sociale, bercy]
+    relations: [gouvernement-budgets, an-vote-lfss]
+
+  - id: gel-credits
+    mois: 1
+    quand: Dès janvier
+    titre: Bercy met des crédits en réserve
+    categorie: budget
+    texte: >-
+      Dès le début de l'année, une partie des crédits de chaque ministère est gelée. Selon l'évolution des recettes, Bercy
+      les libère… ou les annule. En février 2024, un décret a ainsi supprimé 10 milliards d'euros de crédits, quelques
+      semaines après le vote du budget.
+    entites: [bercy, direction-budget, gouvernement]
+    relations: [bercy-regulation, bercy-dirige-db]
+    source: { label: "LOLF, art. 14 ; décret n° 2024-124 du 21 février 2024", url: "https://www.legifrance.gouv.fr/jorf/id/JORFSCTA000049180275" }
+
+  - id: rapport-cour-comptes
+    mois: 3
+    quand: Février – mars
+    titre: Le rapport public annuel de la Cour des comptes
+    categorie: controle
+    texte: >-
+      La Cour des comptes publie son grand rapport annuel : état des finances publiques, politiques jugées inefficaces,
+      suivi de ses recommandations passées. Très repris dans les médias, il n'a aucune force contraignante, mais il donne
+      le ton du débat budgétaire de l'année.
+    entites: [cour-des-comptes, gouvernement, assemblee-nationale, medias]
+    relations: [cdc-controle-gouvernement, cdc-assiste-parlement]
+
+  - id: verdict-insee
+    mois: 3
+    quand: Fin mars
+    titre: Le verdict de l'Insee sur le déficit et la dette
+    categorie: budget
+    texte: >-
+      L'Insee publie le déficit et la dette de l'année écoulée, aussitôt notifiés à Bruxelles. C'est souvent le premier choc
+      budgétaire de l'année : en mars 2026, il a établi le déficit public de 2025 à 5,1 % du PIB et la dette à 115,6 % du
+      PIB. Ces chiffres conditionnent toute la préparation du budget suivant.
+    entites: [gouvernement, ue, bce]
+    relations: [ue-regles-budgetaires, bce-interdit-financement]
+    source: { label: "Insee, comptes des administrations publiques (mars 2026)", url: "https://www.insee.fr/fr/statistiques/8956575" }
+
+  - id: lettre-cadrage
+    mois: 4
+    quand: Février – juin
+    titre: Lettre de cadrage et conférences budgétaires
+    categorie: budget
+    texte: >-
+      Le budget de l'année suivante se prépare dès le printemps, loin des caméras. Chaque ministère négocie ses crédits avec
+      la Direction du budget lors des « conférences budgétaires ». Vers avril, le Premier ministre envoie une lettre de cadrage
+      qui fixe l'effort d'économies attendu. C'est souvent là que se joue vraiment le sort d'une politique publique.
+    entites: [premier-ministre, direction-budget, gouvernement, bercy]
+    relations: [db-arbitrages, pm-dirige-gouvernement]
+    source: { label: "Vie publique – Les étapes d'élaboration d'une loi de finances", url: "https://www.vie-publique.fr/fiches/21870-quelles-sont-les-etapes-delaboration-dune-loi-de-finances" }
+
+  - id: rapport-avancement
+    mois: 4
+    quand: Avant le 30 avril
+    titre: Le rapport d'avancement envoyé à Bruxelles
+    categorie: europe
+    texte: >-
+      Depuis la réforme des règles budgétaires européennes de 2024, la France s'est engagée sur une trajectoire de dépenses
+      pour 2025-2029. Chaque printemps, elle envoie à la Commission un rapport sur le respect de cette trajectoire (il
+      remplace l'ancien « programme de stabilité »), qui est débattu au Parlement.
+    entites: [gouvernement, ue, assemblee-nationale]
+    relations: [ue-regles-budgetaires]
+    source: { label: "Direction générale du Trésor – Rapport d'avancement annuel 2026", url: "https://www.tresor.economie.gouv.fr/Articles/2026/04/22/publication-du-rapport-d-avancement-annuel-2026" }
+
+  - id: approbation-comptes
+    mois: 4
+    quand: Avant le 1er mai
+    titre: Le Parlement approuve les comptes de l'année passée
+    categorie: controle
+    texte: >-
+      Le gouvernement dépose la loi qui constate les résultats de l'année écoulée et approuve les comptes, l'ancienne « loi de
+      règlement ». La Cour des comptes certifie les comptes de l'État. Les commissions des finances en profitent pour
+      évaluer l'usage de l'argent voté : c'est le « printemps de l'évaluation ».
+    entites: [gouvernement, assemblee-nationale, senat, cour-des-comptes]
+    relations: [cdc-assiste-parlement, an-controle-gouvernement]
+    source: { label: "LOLF, art. 46 (réforme du 28 décembre 2021)" }
+
+  - id: premier-mai
+    mois: 5
+    quand: 1er mai
+    titre: La journée des syndicats
+    categorie: social
+    texte: >-
+      Fête du travail, le 1er mai est le grand rendez-vous de mobilisation syndicale. Son ampleur, et le fait que les
+      syndicats défilent unis ou séparés, est scrutée comme un baromètre du climat social. En 2023, en pleine réforme des
+      retraites, l'intersyndicale a défilé unie.
+    entites: [syndicats, gouvernement, medias]
+    relations: [concertation-syndicats]
+
+  - id: semestre-europeen
+    mois: 6
+    quand: Mai – juillet
+    titre: Les recommandations européennes
+    categorie: europe
+    texte: >-
+      Au printemps, la Commission européenne publie pour chaque État des recommandations économiques et budgétaires, adoptées
+      ensuite par les ministres de l'UE. Elles ne sont pas contraignantes en elles-mêmes, mais elles pèsent dans la procédure
+      pour déficit excessif ouverte contre la France en 2024.
+    entites: [ue, gouvernement]
+    relations: [ue-regles-budgetaires]
+
+  - id: fin-session
+    mois: 6
+    quand: Fin juin
+    titre: Fin de la session parlementaire… et session extraordinaire
+    categorie: parlement
+    texte: >-
+      La session ordinaire s'achève le dernier jour ouvrable de juin. Mais le gouvernement fait presque chaque année convoquer
+      une session extraordinaire en juillet, par décret du président, pour finir d'adopter ses textes prioritaires. C'est le
+      gouvernement qui en fixe l'ordre du jour.
+    entites: [assemblee-nationale, senat, president, premier-ministre]
+    relations: [gouvernement-propose-loi]
+    source: { label: "Constitution, art. 28 et 29" }
+
+  - id: lettres-plafonds
+    mois: 7
+    quand: Juillet
+    titre: Les lettres plafonds
+    categorie: budget
+    texte: >-
+      Après les derniers arbitrages, le Premier ministre adresse à chaque ministre une « lettre plafond » qui fixe ses
+      crédits et ses effectifs pour l'année suivante. C'est le moment où l'on sait quels ministères gagnent et lesquels
+      perdent, souvent avant tout débat public.
+    entites: [premier-ministre, gouvernement, direction-budget, agents-publics]
+    relations: [pm-dirige-gouvernement, etat-point-indice, db-arbitrages]
+
+  - id: rentree-politique
+    mois: 8
+    quand: Fin août
+    titre: La rentrée politique
+    categorie: politique
+    texte: >-
+      Universités d'été des partis, rencontre annuelle du patronat : fin août, chacun pose ses thèmes pour la saison. Les
+      médias en font le baromètre des ambitions et des alliances, surtout à l'approche d'une élection.
+    entites: [partis, patronat, medias, electeurs]
+    relations: [medias-electeurs]
+
+  - id: senatoriales
+    mois: 9
+    quand: Fin septembre, tous les 3 ans
+    titre: Les élections sénatoriales
+    categorie: elections
+    texte: >-
+      La moitié du Sénat est renouvelée tous les 3 ans par environ 162 000 grands électeurs, surtout des délégués des conseils
+      municipaux. C'est pourquoi les résultats des municipales précédentes pèsent tant sur la majorité sénatoriale.
+    entites: [commune, departement, senat]
+    relations: [communes-elisent-senat, departements-elisent-senat]
+    source: { label: "Constitution, art. 24 ; Code électoral, art. L280" }
+
+  - id: plf-conseil-ministres
+    mois: 9
+    quand: Fin septembre
+    titre: Le budget adopté en Conseil des ministres
+    categorie: budget
+    texte: >-
+      Après l'avis du Haut Conseil des finances publiques sur les prévisions économiques et l'examen par le Conseil d'État,
+      le projet de budget est adopté en Conseil des ministres, présidé par le président de la République.
+    entites: [president, gouvernement, conseil-etat]
+    relations: [president-preside-conseil, gouvernement-consulte-ce]
+
+  - id: ouverture-session
+    mois: 10
+    quand: 1er jour ouvrable d'octobre
+    titre: Ouverture de la session parlementaire
+    categorie: parlement
+    texte: >-
+      Le Parlement reprend ses travaux pour une session de neuf mois. L'agenda d'automne est dominé par les budgets, qui ont
+      priorité.
+    entites: [assemblee-nationale, senat]
+    source: { label: "Constitution, art. 28" }
+
+  - id: depot-budgets
+    mois: 10
+    quand: Au plus tard le 1er mardi d'octobre
+    titre: Dépôt du budget de l'État et de celui de la Sécu
+    categorie: budget
+    texte: >-
+      Le projet de loi de finances (PLF) et, depuis 2022 à la même date, le projet de loi de financement de la Sécurité
+      sociale (PLFSS) sont déposés à l'Assemblée. Le Parlement a alors 70 jours pour le premier et 50 pour le second. Au-delà,
+      le gouvernement peut les appliquer par ordonnance.
+    entites: [gouvernement, assemblee-nationale, securite-sociale]
+    relations: [gouvernement-budgets]
+    source: { label: "LOLF, art. 39 ; loi organique n° 2022-354 du 14 mars 2022 ; Constitution, art. 47 et 47-1" }
+
+  - id: plan-budgetaire
+    mois: 10
+    quand: Au plus tard le 15 octobre
+    titre: Le projet de budget envoyé à Bruxelles
+    categorie: europe
+    texte: >-
+      Les pays de la zone euro transmettent leur projet de plan budgétaire à la Commission européenne et à l'Eurogroupe. La
+      Commission rend son avis au plus tard fin novembre, en pleine discussion parlementaire.
+    entites: [gouvernement, ue]
+    relations: [ue-regles-budgetaires]
+    source: { label: "Règlement (UE) n° 473/2013, art. 4 et 7" }
+
+  - id: marathon-budgetaire
+    mois: 11
+    quand: Octobre – décembre
+    titre: Le marathon budgétaire
+    categorie: parlement
+    texte: >-
+      Lecture à l'Assemblée, puis au Sénat, commission mixte paritaire, nouvelle lecture : c'est la saison des 49.3 et des
+      motions de censure. Le 4 décembre 2024, un 49.3 sur le budget de la Sécu a fait tomber le gouvernement Barnier. Le
+      budget 2026 n'a été adopté qu'en février 2026, après une loi spéciale.
+    entites: [gouvernement, assemblee-nationale, senat]
+    relations: [gouvernement-49-3, an-censure-gouvernement, senat-ralentit-an, an-vote-credits]
+
+  - id: congres-maires
+    mois: 11
+    quand: Novembre
+    titre: Le Congrès des maires
+    categorie: politique
+    texte: >-
+      Chaque année, des milliers de maires se réunissent à Paris, en plein débat budgétaire. Le Premier ministre et souvent
+      le président viennent s'y exprimer. C'est le grand moment de pression sur les dotations aux collectivités, relayé au
+      Sénat, que les élus locaux élisent.
+    entites: [commune, gouvernement, president, senat]
+    relations: [etat-dotations-communes, communes-elisent-senat]
+
+  - id: decision-cc-budget
+    mois: 12
+    quand: Fin décembre
+    titre: Le Conseil constitutionnel tranche sur le budget
+    categorie: controle
+    texte: >-
+      L'opposition saisit presque toujours le Conseil constitutionnel sur les lois de finances. Il censure régulièrement des
+      « cavaliers budgétaires », c'est-à-dire des articles sans rapport avec le budget, et vérifie la sincérité des
+      prévisions. Le budget n'est promulgué qu'après sa décision.
+    entites: [conseil-constitutionnel, assemblee-nationale, gouvernement]
+    relations: [cc-censure-lois]
+    source: { label: "Constitution, art. 61" }
+
+  - id: voeux
+    mois: 12
+    quand: 31 décembre
+    titre: Les vœux du président
+    categorie: politique
+    texte: >-
+      Le président s'adresse aux Français à la télévision. Les vœux ne sont prévus par aucun texte, mais ils sont devenus un
+      rituel où le président fixe ses priorités pour l'année qui vient.
+    entites: [president, electeurs, medias]
+    relations: [medias-electeurs]
+
+# Prochaines élections (affichées dans l'introduction du calendrier)
+echeances:
+  - { quand: "Printemps 2027", titre: "Élection présidentielle" }
+  - { quand: "Mars 2028", titre: "Élections régionales et départementales" }
+  - { quand: "Juin 2029", titre: "Élections européennes" }
+  - { quand: "Juillet 2029", titre: "Élections législatives", note: "fin du mandat de l'Assemblée élue en 2024, sauf dissolution d'ici là" }
+  - { quand: "Septembre 2029", titre: "Élections sénatoriales (moitié du Sénat)" }

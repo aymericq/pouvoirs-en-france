@@ -3,7 +3,8 @@ import metaRaw from './meta.yaml?raw'
 import entitiesRaw from './entites.yaml?raw'
 import relationsRaw from './relations.yaml?raw'
 import toursRaw from './parcours.yaml?raw'
-import type { Atlas, Entity, Relation, Source, Tour } from './types'
+import calendarRaw from './calendrier.yaml?raw'
+import type { Atlas, Calendar, Entity, Relation, Source, Tour } from './types'
 import { validateAtlas } from './validate'
 
 export const CONSTITUTION_URL = 'https://www.legifrance.gouv.fr/loda/id/LEGITEXT000006071194'
@@ -22,6 +23,7 @@ function load(): Atlas {
     entities: yaml.load(entitiesRaw) as Entity[],
     relations: yaml.load(relationsRaw) as Relation[],
     tours: yaml.load(toursRaw) as Tour[],
+    calendar: yaml.load(calendarRaw) as Calendar,
   }
   const errors = validateAtlas(atlas)
   if (errors.length) {
@@ -38,3 +40,4 @@ export const relationById = new Map(atlas.relations.map((r) => [r.id, r]))
 export const groupById = new Map(atlas.groups.map((g) => [g.id, g]))
 export const typeById = new Map(atlas.relationTypes.map((t) => [t.id, t]))
 export const tourById = new Map(atlas.tours.map((t) => [t.id, t]))
+export const calendarCategoryById = new Map(atlas.calendar.categories.map((c) => [c.id, c]))

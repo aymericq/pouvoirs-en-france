@@ -16,6 +16,7 @@ const atlas = {
   entities: read('entites.yaml'),
   relations: read('relations.yaml'),
   tours: read('parcours.yaml'),
+  calendar: read('calendrier.yaml'),
 }
 
 const errors = validateAtlas(atlas)
@@ -31,5 +32,5 @@ const orphanIcons = Object.keys(ICONS).filter((id) => !atlas.entities.some((e: {
 if (orphanIcons.length) console.warn(`⚠ Illustrations sans entité correspondante : ${orphanIcons.join(', ')}.`)
 
 console.log(
-  `✓ Contenu valide : ${atlas.entities.length} entités, ${atlas.relations.length} relations, ${atlas.tours.length} parcours.`,
+  `✓ Contenu valide : ${atlas.entities.length} entités, ${atlas.relations.length} relations, ${atlas.tours.length} parcours, ${atlas.calendar.moments.length} moments du calendrier.`,
 )
